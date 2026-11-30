@@ -57,8 +57,8 @@ in the editor) and open **http://192.168.4.1** – many phones open it by themse
 - watch the footswitches light up when you step on them (handy to test the wiring),
 - export and import settings as a file, forget Bluetooth pairings and update the firmware.
 
-The same editor is in [`docs/index.html`](docs/index.html) – open it without a pedal to plan a set-up and
-export it to a file, then import it on the pedal.
+The same editor is online at **https://jonsolberg.github.io/trampa/** – open it without a pedal to plan a
+set-up and export it to a file, then import it on the pedal.
 
 ## Building the firmware
 
