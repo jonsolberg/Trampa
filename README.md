@@ -70,7 +70,7 @@ set-up and export it to a file, then import it on the pedal.
 Do this before the ESP32 goes into the box, with nothing else connected to it. You only do it once –
 later versions go over Wi-Fi.
 
-**You need:** the ESP32 devkit, a micro-USB cable that carries data (not a charge-only cable) and a
+**You need:** the ESP32 board, a micro-USB cable that carries data (not a charge-only cable) and a
 computer. There are two ways; the first needs no Arduino IDE.
 
 #### Way 1: the ready-made firmware file (easiest)
@@ -83,7 +83,7 @@ computer. There are two ways; the first needs no Arduino IDE.
    py -m pip install esptool          (Windows)
    python3 -m pip install esptool     (Mac / Linux)
    ```
-3. **Connect the devkit with USB and find its port.**
+3. **Connect the ESP32 board with USB and find its port.**
    - *Windows:* open *Device Manager → Ports (COM & LPT)*. The board shows up as
      **Silicon Labs CP210x USB to UART Bridge (COM5)** – the number differs. If nothing appears, install
      the *CP210x Universal Windows Driver* from Silicon Labs and plug the board in again.
@@ -96,7 +96,7 @@ computer. There are two ways; the first needs no Arduino IDE.
    On Mac / Linux use `python3 -m esptool` and the port from step 3. It takes about 30 seconds and ends with
    *Hash of data verified* and *Hard resetting*.
 5. **If it stops at `Connecting....`** and then fails: run the command again and, while it says
-   *Connecting*, hold the devkit's **BOOT** button (next to the USB port) until the writing starts.
+   *Connecting*, hold the ESP32 board's **BOOT** button (next to the USB port) until the writing starts.
 
 #### Way 2: the Arduino IDE (if you want to build or change the code)
 
@@ -152,7 +152,7 @@ power switch and battery life is in [hardware/README.md](hardware/README.md).
 
 | Qty | Part | Notes |
 |---|---|---|
-| 1 | ESP32-WROOM-32U devkit, 38 pins, CP2102, micro-USB | The **U** module has no antenna of its own – it needs the pigtail and antenna below. Get one without soldered pin headers if you can, it saves height. |
+| 1 | ESP32 board: ESP32-WROOM-32U devkit, 38 pins, CP2102, micro-USB | The **U** module has no antenna of its own – it needs the pigtail and antenna below. Get one without soldered pin headers if you can, it saves height. |
 | 1 | U.FL (IPEX) to SMA female bulkhead pigtail, 10–15 cm | The aluminium box blocks radio, so the antenna must sit outside. |
 | 1 | 2.4 GHz antenna with SMA male, short stub type | Same kind as on the ESPHome Bluetooth proxies. |
 | 1 | Hammond 1590B (about 112 × 60 × 31 mm) | |
@@ -165,7 +165,7 @@ power switch and battery life is in [hardware/README.md](hardware/README.md).
 | 1 | 22 kΩ, 1 % (R6) | Battery divider. |
 | 1 | 1 kΩ (R3) | |
 | 1 | C1: 100 nF ceramic | Across R6. |
-| 1 | C2: 100 µF, 6.3 V or more, electrolytic | From 3.3 V to GND right at the devkit, takes the Wi-Fi / Bluetooth current peaks. |
+| 1 | C2: 100 µF, 6.3 V or more, electrolytic | From 3.3 V to GND right at the ESP32 board, takes the Wi-Fi / Bluetooth current peaks. |
 | 1 | 5 mm RGB LED, common cathode, diffused, + 5 mm LED bezel | One LED with three colours inside (red, green, blue) and four legs. For a common-anode LED set `LED_COMMON_ANODE 1` in `config.h` and connect the common leg to 3.3 V. |
 | 1 | 220 Ω (R7) | Series resistor for the RGB LED’s **red** leg. |
 | 2 | 47 Ω (R8, R9) | Series resistors for the RGB LED’s **green** and **blue** legs. Change the three to balance the colours or the brightness. |
@@ -186,7 +186,7 @@ power switch and battery life is in [hardware/README.md](hardware/README.md).
 **Can't read wiring diagrams?** The same connections in pictures – real-looking parts, and every wire ends in a label
 that says where it goes:
 
-<img src="hardware/wiring-pictorial.svg" alt="Pictorial wiring in four panels: the footswitches, LED and antenna socket inside the box, the power switch stripboard, the battery and regulator, and the ESP32 devkit with a label on every wire" width="900">
+<img src="hardware/wiring-pictorial.svg" alt="Pictorial wiring in four panels: the footswitches, LED and antenna socket inside the box, the power switch stripboard, the battery and regulator, and the ESP32 board with a label on every wire" width="900">
 
 Stepping on any footswitch pulls the GATE line low and switches the pedal on; the firmware then holds it on through
 IO27 and Q2, and switches it fully off by letting go of IO27.
@@ -208,12 +208,12 @@ parts in the box before you drill: the footswitch bodies take most of the depth 
 4. **Latch board.** On a small piece of perfboard: Q1 on its SOT-23 adapter, Q2, R1, R3, R4 and the divider R5, R6, C1.
 5. **Footswitches.** One lug of every switch to GND. On the other lug, two BAT43 diodes with their bands at the switch:
    one to the switch's GPIO, one to GATE.
-6. **Regulator.** VSW to the S7V8F3's VIN, VOUT to the devkit's 3V3, GND to ground. C2 across 3V3 and GND at the devkit.
+6. **Regulator.** VSW to the S7V8F3's VIN, VOUT to the ESP32 board's 3V3, GND to ground. C2 across 3V3 and GND at the ESP32 board.
 7. **LED.** Common leg to GND; red through 220 Ω to IO16, green through 47 Ω to IO17, blue through 47 Ω to IO18.
 8. **Battery.** 9 V clip red to Q1's source, black to GND. Li-ion: the cell to the charger's B+/B−, OUT+ to Q1's
    source, OUT− to GND.
 9. **Antenna.** Press the U.FL plug straight onto the module and route the pigtail away from the regulator.
-10. **Insulate and fix** with tape under the devkit and on the back of the switches, foam tape for the boards and battery.
+10. **Insulate and fix** with tape under the ESP32 board and on the back of the switches, foam tape for the boards and battery.
 
 #### Before you power it up
 

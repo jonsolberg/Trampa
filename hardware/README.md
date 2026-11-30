@@ -10,7 +10,7 @@ The same in pictures, with a label on every wire:
 
 | Qty | Part | Notes |
 |---|---|---|
-| 1 | ESP32-WROOM-32U devkit, 38 pins, CP2102, micro-USB | The **U** module has no antenna of its own – it needs the pigtail and antenna below. Get one without soldered pin headers if you can, it saves height. |
+| 1 | ESP32 board: ESP32-WROOM-32U devkit, 38 pins, CP2102, micro-USB | The **U** module has no antenna of its own – it needs the pigtail and antenna below. Get one without soldered pin headers if you can, it saves height. |
 | 1 | U.FL (IPEX) to SMA female bulkhead pigtail, 10–15 cm | The aluminium box blocks radio, so the antenna must sit outside. |
 | 1 | 2.4 GHz antenna with SMA male, short stub type | Same kind as on the ESPHome Bluetooth proxies. |
 | 1 | Hammond 1590B (about 112 × 60 × 31 mm) | |
@@ -23,7 +23,7 @@ The same in pictures, with a label on every wire:
 | 1 | 22 kΩ, 1 % (R6) | Battery divider. |
 | 1 | 1 kΩ (R3) | |
 | 1 | C1: 100 nF ceramic | Across R6. |
-| 1 | C2: 100 µF, 6.3 V or more, electrolytic | From 3.3 V to GND right at the devkit, takes the Wi-Fi / Bluetooth current peaks. |
+| 1 | C2: 100 µF, 6.3 V or more, electrolytic | From 3.3 V to GND right at the ESP32 board, takes the Wi-Fi / Bluetooth current peaks. |
 | 1 | 5 mm RGB LED, common cathode, diffused, + 5 mm LED bezel | One LED with three colours inside (red, green, blue) and four legs. For a common-anode LED set `LED_COMMON_ANODE 1` in `config.h` and connect the common leg to 3.3 V. |
 | 1 | 220 Ω (R7) | Series resistor for the RGB LED’s **red** leg. |
 | 2 | 47 Ω (R8, R9) | Series resistors for the RGB LED’s **green** and **blue** legs. Change the three to balance the colours or the brightness. |
@@ -68,7 +68,7 @@ again to restart.
    switches need about 23 mm spacing, which is tight for feet – three is the sweet spot for a 1590B.
    The LED goes above the row, the SMA bulkhead (6.5 mm hole) on the back side so the antenna points
    away from you. For the Li-ion version, add a slot for the USB-C charging port.
-4. Fit the parts. Space is tight with the 9 V battery: keep the devkit flat (no pin headers), put the
+4. Fit the parts. Space is tight with the 9 V battery: keep the ESP32 board flat (no pin headers), put the
    latch parts on a small piece of perfboard, and insulate everything from the box with tape.
 5. Measure the battery voltage with a multimeter and set **Battery calibration** in the editor
    (measured on the multimeter ÷ shown in the editor).
@@ -84,7 +84,7 @@ again to restart.
 | IO34 | Battery divider R5 / R6 |
 | IO16 / IO17 / IO18 | LED red / green / blue through R7 / R8 / R9 |
 
-All of these are free on the 38-pin devkit and none of them are boot strapping pins. If your board
+All of these are free on the 38-pin ESP32 board and none of them are boot strapping pins. If your board
 labels its pins as D32, P32 or G32, it is the same pin.
 
 ## Battery life

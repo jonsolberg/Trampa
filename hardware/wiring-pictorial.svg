@@ -281,7 +281,7 @@
 <rect x="20" y="1245" width="1360" height="510" rx="16" fill="#fff" stroke="#d6dbe4" stroke-width="1.5"/>
 <circle cx="50" cy="1277" r="16" fill="#2f6fd6"/>
 <text x="50" y="1283" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">4</text>
-<text x="76" y="1284" font-size="19" fill="#1b2030" text-anchor="start" font-weight="700">ESP32 devkit</text>
+<text x="76" y="1284" font-size="19" fill="#1b2030" text-anchor="start" font-weight="700">ESP32 board</text>
 <text x="76" y="1307" font-size="14" fill="#5f6878" text-anchor="start" font-weight="400">Seen from the component side, module and antenna plug at the top. Wire by the names printed on your board.</text>
 <rect x="540" y="1330" width="300" height="400" rx="10" fill="#1f2a44" stroke="#0f1626" stroke-width="2"/>
 <rect x="610" y="1340" width="160" height="70" rx="4" fill="#b9bec7" stroke="#7d838d"/>
@@ -376,7 +376,7 @@
 <polyline points="828,1585.5 850,1585.5 850,1722.0 938,1722.0" fill="none" stroke="#e03131" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="938" y="1707.0" width="245.6" height="30" rx="15" fill="#e03131"/>
 <text x="1060.8" y="1727.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">IO16 → LED red (via 220 Ω)</text>
-<text x="690" y="1540" font-size="13" fill="#aab3c2" text-anchor="middle" font-weight="400">38-pin devkit</text>
+<text x="690" y="1540" font-size="13" fill="#aab3c2" text-anchor="middle" font-weight="400">38-pin ESP32 board</text>
 <text x="690" y="1558" font-size="12" fill="#7d8aa3" text-anchor="middle" font-weight="400">pin order can differ:</text>
 <text x="690" y="1574" font-size="12" fill="#7d8aa3" text-anchor="middle" font-weight="400">follow the printed names</text>
 </svg>
