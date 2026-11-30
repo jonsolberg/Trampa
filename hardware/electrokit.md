@@ -13,7 +13,7 @@ Small parts (resistors, diodes, transistors) are sold in tens; the price shown i
 | 1 | Regulator Pololu S7V8F3, 3.3 V step-up/step-down | [41017867](https://www.electrokit.com/switchregulator-2.7-11.8v-/-3.3v-1a) | 120 |
 | 1 | Power switch: Pololu Mini Pushbutton Power Switch LV (#2808) | [41017857](https://electrokit.com/en/elektronisk-strombrytare-2.2v-20v-6a) | 69 |
 | 1 | Antenna cable U.FL to SMA female | [41013985](https://www.electrokit.com/adapterkabel-sma-u.fl-150mm) | 69 |
-| 1 | Antenna 2.4 GHz, 2 dBi, SMA | [link](https://www.electrokit.com/en/antenna-wifi-2.4ghz-2dbi-sma) | 36 |
+| 1 | Antenna 2.4 GHz, 2 dBi, SMA | [41032995](https://www.electrokit.com/en/antenna-wifi-2.4ghz-2dbi-sma) | 37 |
 | 2 | Footswitch, momentary 3PDT (use one pole) | [41017751](https://www.electrokit.com/fotomkopplare-3-pol-on-onlodoron) | 78 |
 | 1 | RGB LED 5 mm, diffused, common cathode | [40307103](https://www.electrokit.com/produkt/led-5mm-rgb-diffus-cc) | 6.50 |
 | 1 | LED holder 5 mm, metal | [41023963](https://www.electrokit.com/led-tillbehor/) | 9.50 |
@@ -25,7 +25,7 @@ Small parts (resistors, diodes, transistors) are sold in tens; the price shown i
 | 1 | Capacitor 100 nF ceramic | [41015538](https://www.electrokit.com/kondensatorer) | 2.90 |
 | 1 | Capacitor 100 µF 16 V electrolytic | [40520017](https://www.electrokit.com/el.lyt-100uf-16v-85c-5x11mm) | 0.60 |
 | 1 | 9 V battery clip, robust | [41015699](https://www.electrokit.com/batterikontakt-9v-rigid-150mm) | 7.50 |
-| | **Total** | | **645 SEK** |
+| | **Total** | | **646 SEK** |
 
 The Pololu power switch replaces the self-built power switch board (Q1, Q2, R1, R3, R4). Its wiring is being added to
 the guide; until then, see the self-built option below.
@@ -52,7 +52,7 @@ Guitar-pedal parts shops sell them for a few euros each.
 
 | Build | Cost at Electrokit |
 |---|---|
-| 2 footswitches, 9 V | about 645 SEK |
+| 2 footswitches, 9 V | about 646 SEK |
 | 4 footswitches, 9 V | about 725 SEK |
 | 4 footswitches, Li-ion with USB-C charging | about 970 SEK |
 

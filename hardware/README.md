@@ -41,7 +41,7 @@ The footswitch diodes go straight onto the switch lugs and the LED resistors ont
 | 1 | 9 V battery clip and a strap or velcro | 9 V version. |
 | – | Small perfboard, thin silicone wire, heat shrink, foam tape | |
 
-Buying in Sweden? There is a ready [Electrokit shopping list with prices](electrokit.md) (about 645 SEK without the ESP32 board).
+Buying in Sweden? There is a ready [Electrokit shopping list with prices](electrokit.md) (about 646 SEK without the ESP32 board).
 
 **Li-ion version instead of 9 V:**
 
