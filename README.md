@@ -86,7 +86,9 @@ computer. There are two ways; the first needs no Arduino IDE.
 3. **Connect the ESP32 board with USB and find its port.**
    - *Windows:* open *Device Manager → Ports (COM & LPT)*. The board shows up as
      **Silicon Labs CP210x USB to UART Bridge (COM5)** – the number differs. If nothing appears, install
-     the *CP210x Universal Windows Driver* from Silicon Labs and plug the board in again.
+     the [CP210x Universal Windows Driver](https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers?tab=downloads)
+     from Silicon Labs (*Downloads* tab, for Windows 10 and 11), unzip it, right-click `silabser.inf` → *Install*,
+     and plug the board in again.
    - *Mac:* the port is `/dev/cu.usbserial-…` or `/dev/cu.SLAB_USBtoUART` (`ls /dev/cu.*` lists them).
    - *Linux:* usually `/dev/ttyUSB0`.
 4. **Flash it.** In the terminal, go to the folder with the file and run (with your own port):
