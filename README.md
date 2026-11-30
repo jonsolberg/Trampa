@@ -1,5 +1,8 @@
 # Trampa
 
+<p align="center"><img src="images/trampa-3d.jpg" alt="Trampa – a blue two-button foot switch in a Hammond 1590B with a glowing multicolour LED and an external antenna (rendering)" width="720"></p>
+<p align="center"><sub>A two-button Trampa (rendering)</sub></p>
+
 **An ESP32 Bluetooth foot switch with two to four buttons in a Hammond 1590B.** It works as a
 Bluetooth keyboard – a page turner for tabs and scores, a foot switch for apps like Side B, media keys –
 or as a Bluetooth MIDI controller sending CC, notes and program changes. Every footswitch has a short
