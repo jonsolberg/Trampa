@@ -60,7 +60,7 @@ again to restart.
 
 1. **Flash the ESP32 first**, before it goes in the box (see the main README). After that you
    update over Wi-Fi from the editor, so the USB port never needs to be reachable.
-2. Test on the bench: connect the footswitches, LED, regulator and latch with the battery, check that a
+2. Test on the bench: connect the footswitches, LED, regulator and power switch board with the battery, check that a
    press switches on (LED white, then blue), that the battery level blinks, and that holding
    footswitches 1 + 2 for three seconds switches it off. Start it in config mode and watch the
    switches light up in the editor.
@@ -69,7 +69,7 @@ again to restart.
    The LED goes above the row, the SMA bulkhead (6.5 mm hole) on the back side so the antenna points
    away from you. For the Li-ion version, add a slot for the USB-C charging port.
 4. Fit the parts. Space is tight with the 9 V battery: keep the ESP32 board flat (no pin headers), put the
-   latch parts on a small piece of perfboard, and insulate everything from the box with tape.
+   power switch board on a small piece of stripboard, and insulate everything from the box with tape.
 5. Measure the battery voltage with a multimeter and set **Battery calibration** in the editor
    (measured on the multimeter ÷ shown in the editor).
 

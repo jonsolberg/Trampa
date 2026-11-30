@@ -144,6 +144,22 @@ If you change the editor (`editor/index.html`), run `python3 tools/build_editor.
 | IO16, IO17, IO18 | RGB LED red / green / blue through R7 / R8 / R9 |
 | 3V3, GND | Regulator output, common ground |
 
+### What you build
+
+The power runs through a chain of four parts. Only one of them is something you build yourself:
+
+**9 V battery → power switch board → regulator → ESP32 board**
+
+| Part | What you do |
+|---|---|
+| 9 V battery (or Li-ion cell with charger) | Nothing to build – solder the clip: red to BAT+, black to GND on the power switch board |
+| **Power switch board** | **You build it** on a small piece of stripboard: Q1, Q2, R1, R3–R6 and C1. It switches everything on when you step on a footswitch, and fully off again |
+| Regulator (Pololu S7V8F3) | Ready-made – solder three wires: VIN from VSW on the power switch board, GND, VOUT to 3V3 on the ESP32 board |
+| ESP32 board | Ready-made – flash the firmware, then wire the footswitches, LED and power to it |
+
+The footswitches each get two small diodes soldered straight onto their lugs, and the LED gets its three
+resistors soldered onto its legs – no extra board for those.
+
 ### Build guide
 
 The [build and user manual (PDF)](docs/Trampa-manual.pdf) has all of this on A4, with an actual-size drilling template,
@@ -207,7 +223,8 @@ parts in the box before you drill: the footswitch bodies take most of the depth 
 2. **Drill.** Tape on the template, centre-punch, drill pilot holes and open them with a step bit: 12 mm for the
    switches, 8 mm for the LED bezel, 6.5 mm for the SMA bulkhead. File the USB-C slot for the Li-ion version. Deburr.
 3. **Mount** the footswitches, the LED bezel and the SMA bulkhead.
-4. **Latch board.** On a small piece of perfboard: Q1 on its SOT-23 adapter, Q2, R1, R3, R4 and the divider R5, R6, C1.
+4. **Power switch board.** On a small piece of stripboard: Q1 on its SOT-23 adapter, Q2, R1, R3, R4 and R5, R6, C1 –
+   laid out as in panel 2 of the picture diagram.
 5. **Footswitches.** One lug of every switch to GND. On the other lug, two BAT43 diodes with their bands at the switch:
    one to the switch's GPIO, one to GATE.
 6. **Regulator.** VSW to the S7V8F3's VIN, VOUT to the ESP32 board's 3V3, GND to ground. C2 across 3V3 and GND at the ESP32 board.
