@@ -130,6 +130,11 @@ power switch and battery life is in [hardware/README.md](hardware/README.md).
 
 <img src="hardware/wiring.svg" alt="Wiring: 9 V battery through the AO3401A soft-latch switch and the S7V8F3 regulator to the ESP32's 3V3; four footswitches each with two BAT43 diodes to their GPIO and the GATE line; RGB LED on IO16–18; battery divider on IO34" width="900">
 
+**Can't read wiring diagrams?** The same connections in pictures – real-looking parts, and every wire ends in a label
+that says where it goes:
+
+<img src="hardware/wiring-pictorial.svg" alt="Pictorial wiring in four panels: the footswitches, LED and antenna socket inside the box, the power switch stripboard, the battery and regulator, and the ESP32 devkit with a label on every wire" width="900">
+
 Stepping on any footswitch pulls the GATE line low and switches the pedal on; the firmware then holds it on through
 IO27 and Q2, and switches it fully off by letting go of IO27.
 
@@ -137,7 +142,7 @@ IO27 and Q2, and switches it fully off by letting go of IO27.
 
 <img src="hardware/drilling.svg" alt="Drilling templates for a 1590B: three 12 mm switch holes 28 mm apart (or four 24 mm apart) on a line 36–38 mm from the back, an 8 mm LED hole in the middle 15 mm from the back, a 6.5 mm SMA hole on the right end and a USB-C slot on the left end" width="700">
 
-Print page 7 of the manual for an actual-size template, and check the hole sizes against your own parts. Lay all the
+Print page 8 of the manual for an actual-size template, and check the hole sizes against your own parts. Lay all the
 parts in the box before you drill: the footswitch bodies take most of the depth under the switch row.
 
 #### Step by step

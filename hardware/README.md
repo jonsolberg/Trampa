@@ -2,6 +2,10 @@
 
 ![Wiring](wiring.svg)
 
+The same in pictures, with a label on every wire:
+
+![Wiring in pictures](wiring-pictorial.svg)
+
 ## Parts list
 
 | Qty | Part | Notes |
