@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trampa editor</title>
+<meta name="description" content="Set up the Trampa ESP32 Bluetooth foot switch: what each footswitch sends as a Bluetooth keyboard (page turner, media keys) or as Bluetooth MIDI (CC, notes, program changes).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='3' y='12' width='42' height='24' rx='5' fill='%23161a22'/%3E%3Ccircle cx='14' cy='27' r='4' fill='%23cfd6e0'/%3E%3Ccircle cx='24' cy='27' r='4' fill='%23cfd6e0'/%3E%3Ccircle cx='34' cy='27' r='4' fill='%23cfd6e0'/%3E%3Ccircle cx='24' cy='17' r='2' fill='%233b82f6'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f3f4f8;--card:#fff;--ink:#1b2030;--muted:#5f6878;--line:#dfe3ea;--accent:#2f6fd6;--accent-ink:#fff;
+  --ok:#1f9d55;--warn:#b7791f;--err:#c53030;--sel:#2f6fd6;--chip:#eef1f6;--shadow:0 1px 2px rgba(20,25,40,.06),0 6px 20px rgba(20,25,40,.06);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#10131a;--card:#181c25;--ink:#e8ebf1;--muted:#9aa3b2;--line:#2a303c;--chip:#222836;--accent:#4b8af0;--sel:#4b8af0;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+header.top{max-width:1180px;margin:0 auto;padding:22px 20px 6px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+header.top h1{font-size:1.55rem;margin:0;letter-spacing:-.01em}
+header.top .sub{color:var(--muted);font-size:.92rem}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.status i{width:9px;height:9px;border-radius:50%;background:#9aa3b2;display:inline-block}
+.status.on i{background:var(--ok)} .status.busy i{background:var(--warn);animation:pulse 1s infinite} .status.err i{background:var(--err)}
+@keyframes pulse{50%{opacity:.3}}
+button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+button:hover:not(:disabled),.btn:hover{border-color:var(--muted)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+button.danger{color:var(--err)}
+button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:1180px;margin:0 auto;padding:10px 20px 40px;display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:20px}
+@media (max-width:880px){main{grid-template-columns:1fr}}
+.col{display:grid;gap:20px;align-content:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px}
+.card h2{font-size:1.08rem;margin:0 0 12px}
+.notice{max-width:1140px;margin:0 auto 6px;border-radius:12px;padding:10px 14px;font-size:.92rem;background:#e8f0fd;color:#1c3d73;border:1px solid #bcd0f3}
+@media (prefers-color-scheme:dark){.notice{background:#16233a;color:#bcd0f3;border-color:#2b4370}}
+.wrapn{max-width:1180px;margin:0 auto;padding:0 20px}
+.pedal-wrap{position:sticky;top:12px}
+@media (max-width:880px){.pedal-wrap{position:static}}
+svg.pedal{width:100%;display:block}
+.sw{cursor:pointer}
+.sw .ring{fill:none;stroke:transparent;stroke-width:5}
+.sw.sel .ring{stroke:var(--sel)}
+.sw.live .cap{fill:#ffd36b}
+.sw .num{font:700 17px system-ui;fill:#fff;text-anchor:middle;pointer-events:none}
+.legend{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.legend li{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start;padding:8px 10px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.legend li.sel{border-color:var(--sel);background:var(--chip)}
+.legend li.live{background:#ffd36b33}
+.legend b.n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#20252f;color:#fff;font-size:.85rem}
+.legend small{display:block;color:var(--muted);line-height:1.35}
+.hint{color:var(--muted);font-size:.86rem;margin:6px 0 0}
+.tabs{display:flex;gap:6px;background:var(--chip);border-radius:12px;padding:4px;margin-bottom:14px}
+.tabs button{flex:1;justify-content:center;border:0;background:transparent;border-radius:9px}
+.tabs button.on{background:var(--card);box-shadow:var(--shadow);font-weight:600}
+.row{display:grid;grid-template-columns:170px 1fr;gap:8px 12px;align-items:center;margin:9px 0}
+@media (max-width:520px){.row{grid-template-columns:1fr}}
+.row>label{color:var(--muted);font-size:.9rem}
+select,input[type=number],input[type=text],input[type=password]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:7px 9px;width:100%}
+input[type=number]{max-width:110px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.fields{display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:10px}
+.fields .f{display:flex;flex-direction:column;gap:3px;min-width:110px}
+.fields .f>span{font-size:.8rem;color:var(--muted)}
+.fields .f.wide{min-width:220px;flex:1}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.92rem}
+.press{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.press h3{margin:0 0 8px;font-size:.95rem;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:.75rem;font-weight:600;color:var(--muted);background:var(--chip);border-radius:999px;padding:2px 9px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.msg{font-size:.9rem;margin-top:8px;min-height:1.3em}
+.msg.ok{color:var(--ok)} .msg.err{color:var(--err)}
+progress{width:100%;height:10px;accent-color:var(--accent)}
+.dirty{color:var(--warn);font-size:.85rem;font-weight:600}
+.leds{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.9rem;margin:0}
+.leds dt{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.leds dd{margin:0;color:var(--muted)}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+details summary{cursor:pointer;font-weight:600}
+footer{max-width:1180px;margin:0 auto;padding:10px 20px 40px;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Trampa editor</h1>
+    <div class="sub">ESP32 Bluetooth foot switch – keyboard and MIDI</div>
+  </div>
+  <span id="status" class="status"><i></i><span id="statusText">Looking for Trampa…</span></span>
+</header>
+<div class="wrapn"><div id="offline" class="notice" hidden>
+  <b>File mode.</b> No Trampa found, so changes are kept in this page: <b>Export</b> them to a file, or put Trampa in config mode
+  (hold footswitches 1 + 2 while switching on, the LED turns cyan), join its Wi-Fi <b>Trampa-xxxx</b> and open
+  <b>http://192.168.4.1</b>. There you can <b>Import</b> the file and save it to the pedal.
+</div></div>
+
+<main>
+  <div class="col">
+    <div class="card pedal-wrap">
+      <svg id="pedal" class="pedal" viewBox="0 14 360 172" aria-label="Footswitches"></svg>
+      <ul id="legend" class="legend"></ul>
+      <p class="hint">Click a footswitch to edit it. In config mode the switches light up here when you step on them, handy for testing the wiring.</p>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button id="tabKeyboard" class="on" data-mode="keyboard">⌨️ Keyboard mode</button>
+        <button id="tabMidi" data-mode="midi">🎹 MIDI mode</button>
+      </div>
+      <h2 id="btnTitle">Footswitch 1</h2>
+      <div id="pressShort" class="press"></div>
+      <div id="pressLong" class="press"></div>
+      <p class="hint" id="pressHint"></p>
+      <div class="row"><label for="preset">Quick set-up</label>
+        <div style="display:flex;gap:8px"><select id="preset"></select><button id="applyPreset">Apply</button></div></div>
+    </div>
+
+    <div class="card">
+      <h2>Settings</h2>
+      <div class="row"><label for="buttons">Footswitches</label>
+        <select id="buttons"><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+      <div class="row"><label for="longMs">Long press</label>
+        <div><input type="range" id="longMs" min="250" max="2000" step="50"><span class="hint" id="longMsV"></span></div></div>
+      <div class="row"><label for="idleMin">Switch off when idle</label>
+        <select id="idleMin"></select></div>
+      <div class="row"><label for="noConnMin">Switch off if not connected</label>
+        <select id="noConnMin"></select></div>
+      <div class="row"><label for="ledLevel">LED brightness</label>
+        <div><input type="range" id="ledLevel" min="0" max="100" step="5"><span class="hint" id="ledLevelV"></span></div></div>
+      <div class="row"><label for="battery">Battery</label>
+        <select id="battery"><option value="9v">9 V battery</option><option value="liion">Li-ion cell (USB-C charging)</option></select></div>
+      <div class="row"><label for="vcal">Battery calibration</label>
+        <div><input type="number" id="vcal" min="0.8" max="1.2" step="0.005"><span class="hint" id="vcalHint"> Multiply the measured voltage. Compare with a multimeter.</span></div></div>
+      <div class="row"><label for="apPass">Config Wi-Fi password</label>
+        <input type="text" id="apPass" maxlength="32" autocomplete="off" placeholder="empty = open network"></div>
+    </div>
+
+    <div class="card">
+      <h2>Save <span id="dirty" class="dirty" hidden>· unsaved changes</span></h2>
+      <div class="toolbar">
+        <button class="primary" id="save" disabled>Save to Trampa</button>
+        <button id="reload" disabled>Reload from Trampa</button>
+        <button id="export">Export file</button>
+        <button id="import">Import file</button>
+        <button id="defaults">Default settings</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+      </div>
+      <div id="saveMsg" class="msg"></div>
+    </div>
+
+    <div class="card" id="deviceCard">
+      <h2>Pedal</h2>
+      <div class="toolbar">
+        <button id="unpair" disabled>Forget Bluetooth pairings</button>
+        <button id="off" class="danger" disabled>Switch off</button>
+      </div>
+      <h3 style="font-size:.95rem;margin:16px 0 6px">Firmware update</h3>
+      <div class="toolbar"><input type="file" id="fw" accept=".bin"><button id="flash" disabled>Update firmware</button></div>
+      <progress id="fwProg" value="0" max="100" hidden></progress>
+      <div id="devMsg" class="msg"></div>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>How Trampa works</summary>
+        <p><b>Switching on:</b> step on any footswitch for about half a second. Keep holding until the LED changes colour to choose a mode:
+          footswitch 1 = keyboard, 2 = MIDI, 1 + 2 together = config mode (Wi-Fi). A short press starts the mode you used last.
+          After start-up the LED blinks the battery level: 3 green = over half, 2 yellow = 20–50 %, 1 red = under 20 %.</p>
+        <p><b>Switching off:</b> hold footswitches 1 + 2 for three seconds, use a footswitch set to “Power off”, or let it switch off by itself (settings above). It uses no power when off.</p>
+        <p><b>Short and long press:</b> a footswitch with no long-press action sends at once and holds while you hold (keys repeat, notes sustain, “CC momentary” stays on).
+          With a long-press action, the short action is sent when you let go, and the long one after the long-press time.</p>
+        <dl class="leds">
+          <dt><span class="dot" style="background:#2f6fd6"></span>Blue</dt><dd>Keyboard mode. Blinking = waiting for a connection, steady = connected.</dd>
+          <dt><span class="dot" style="background:#d61fa8"></span>Magenta</dt><dd>MIDI mode, blinking or steady as above.</dd>
+          <dt><span class="dot" style="background:#14c8b8"></span>Cyan</dt><dd>Config mode, breathing. Join Wi-Fi “Trampa-xxxx” and open 192.168.4.1.</dd>
+          <dt><span class="dot" style="background:#e33"></span>Red flash</dt><dd>Every 10 s: battery almost empty. Red fade: switching off.</dd>
+        </dl>
+        <p><b>Pairing:</b> keyboard mode shows up as <i>Trampa Keys</i>, MIDI mode as <i>Trampa MIDI</i>. Pair the keyboard in the Bluetooth settings of the phone, tablet or computer.
+          Bluetooth MIDI is connected from the app instead (on Android for example with a BLE MIDI connect app or the app itself, on iPad in the app’s Bluetooth MIDI settings, on a Mac in Audio MIDI Setup).</p>
+        <p><b>Side B:</b> use keyboard mode, open Side B’s foot switch settings and press the footswitch when it asks. Any key works.</p>
+      </details>
+    </div>
+  </div>
+</main>
+<footer>Trampa · free software under the GNU GPL v3 ·
+  <a href="https://github.com/jonsolberg/trampa">GitHub</a> ·
+  <a href="https://ko-fi.com/jonsolberg">❤️ Support me</a></footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+
+// ------------------------------------------------------------ data
+const KEYS = [];
+(function () {
+  const g = (group, list) => list.forEach(([n, l]) => KEYS.push({ n, l, group }));
+  g("Navigation", [[0x4B,"Page Up"],[0x4E,"Page Down"],[0x52,"↑ Up arrow"],[0x51,"↓ Down arrow"],[0x50,"← Left arrow"],[0x4F,"→ Right arrow"],[0x4A,"Home"],[0x4D,"End"]]);
+  g("Common", [[0x2C,"Space"],[0x28,"Enter"],[0x2B,"Tab"],[0x29,"Escape"],[0x2A,"Backspace"],[0x4C,"Delete"],[0x49,"Insert"]]);
+  const L = [];
+  for (let i = 0; i < 26; i++) L.push([0x04 + i, String.fromCharCode(65 + i)]);
+  g("Letters", L);
+  const D = [];
+  for (let i = 1; i <= 9; i++) D.push([0x1D + i, String(i)]);
+  D.push([0x27, "0"]);
+  g("Digits", D);
+  const F = [];
+  for (let i = 1; i <= 12; i++) F.push([0x39 + i, "F" + i]);
+  for (let i = 13; i <= 24; i++) F.push([0x68 + i - 13, "F" + i]);
+  g("Function keys", F);
+  g("Symbols", [[0x2D,"-"],[0x2E,"="],[0x2F,"["],[0x30,"]"],[0x33,";"],[0x34,"'"],[0x36,","],[0x37,"."],[0x38,"/"],[0x57,"Keypad +"],[0x56,"Keypad −"]]);
+})();
+const MEDIA = [[0xCD,"Play / Pause"],[0xB5,"Next track"],[0xB6,"Previous track"],[0xB7,"Stop"],[0xB3,"Fast forward"],[0xB4,"Rewind"],[0xE9,"Volume up"],[0xEA,"Volume down"],[0xE2,"Mute"]];
+const MODS = [[1,"Ctrl"],[2,"Shift"],[4,"Alt"],[8,"Cmd / Win"]];
+
+const TYPES = {
+  keyboard: [["none","Nothing"],["key","Key"],["media","Media key"],["bat","Show battery on LED"],["off","Switch off"]],
+  midi: [["none","Nothing"],["cc","Control Change (CC)"],["ccm","CC momentary (on while held)"],["cct","CC toggle (on / off)"],
+         ["note","Note (held)"],["notet","Note toggle"],["pc","Program Change"],["pc+","Program up"],["pc-","Program down"],
+         ["bat","Show battery on LED"],["off","Switch off"]]
+};
+const NOTE = ["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
+const noteName = n => NOTE[n % 12] + (Math.floor(n / 12) - 1);
+const keyName = n => (KEYS.find(k => k.n === n) || { l: "key 0x" + n.toString(16) }).l;
+const mediaName = n => (MEDIA.find(m => m[0] === n) || [0, "usage 0x" + n.toString(16)])[1];
+
+const A = (t, o = {}) => Object.assign({ t }, o);
+function defaults() {
+  return {
+    version: 1, buttons: 3, longMs: 600, idleMin: 30, noConnMin: 5, ledLevel: 40, battery: "9v", vcal: 1, apPass: "footswitch",
+    keyboard: [
+      { short: A("key",{n:0x4B,m:0}), long: A("key",{n:0x52,m:0}) },
+      { short: A("key",{n:0x4E,m:0}), long: A("key",{n:0x51,m:0}) },
+      { short: A("key",{n:0x2C,m:0}), long: A("bat") },
+      { short: A("key",{n:0x28,m:0}), long: A("none") }],
+    midi: [0,1,2,3].map(b => ({ short: A("cct",{ch:1,n:80+b,v:127,off:0}),
+      long: [A("pc-",{ch:1,min:0,max:127}), A("pc+",{ch:1,min:0,max:127}), A("bat"), A("none")][b] }))
+  };
+}
+
+const PRESETS = {
+  keyboard: [
+    ["Page turner: Page Up / Page Down", c => set(c, [["key",0x4B],["key",0x4E],["key",0x2C],["key",0x28]], [["key",0x52],["key",0x51],["bat"],["none"]])],
+    ["Page turner: ← / → arrows", c => set(c, [["key",0x50],["key",0x4F],["key",0x2C],["key",0x28]], [["key",0x4A],["key",0x4D],["bat"],["none"]])],
+    ["Scrolling: ↑ / ↓ arrows (held = keeps scrolling)", c => set(c, [["key",0x52],["key",0x51],["key",0x4B],["key",0x4E]], [["none"],["none"],["none"],["none"]])],
+    ["Media: Previous / Play-Pause / Next", c => set(c, [["media",0xB6],["media",0xCD],["media",0xB5],["media",0xB7]], [["media",0xEA],["media",0xE9],["bat"],["none"]])]
+  ],
+  midi: [
+    ["CC 80–83 toggles, program down / up on long press", c => { const d = defaults().midi; c.midi = d; }],
+    ["CC 80–83 momentary", c => c.midi.forEach((b, i) => { b.short = A("ccm",{ch:1,n:80+i,v:127,off:0}); b.long = A("none"); })],
+    ["Notes C3, D3, E3, F3 (held)", c => c.midi.forEach((b, i) => { b.short = A("note",{ch:1,n:[48,50,52,53][i],v:100}); b.long = A("none"); })],
+    ["Program down / up, CC toggles on 3–4", c => c.midi.forEach((b, i) => {
+      b.short = i === 0 ? A("pc-",{ch:1,min:0,max:127}) : i === 1 ? A("pc+",{ch:1,min:0,max:127}) : A("cct",{ch:1,n:80+i,v:127,off:0});
+      b.long = A("none"); })]
+  ]
+};
+function set(c, shorts, longs) {
+  c.keyboard.forEach((b, i) => {
+    const s = shorts[i], l = longs[i];
+    b.short = s[0] === "key" ? A("key",{n:s[1],m:0}) : s[0] === "media" ? A("media",{n:s[1]}) : A(s[0]);
+    b.long = l[0] === "key" ? A("key",{n:l[1],m:0}) : l[0] === "media" ? A("media",{n:l[1]}) : A(l[0]);
+  });
+}
+
+// ------------------------------------------------------------ state
+let cfg = defaults();
+let mode = "keyboard", sel = 0, online = false, dirty = false, live = [0,0,0,0];
+
+function describe(a) {
+  if (!a) return "–";
+  switch (a.t) {
+    case "key": return MODS.filter(([b]) => a.m & b).map(([, l]) => l + "+").join("") + keyName(a.n);
+    case "media": return mediaName(a.n);
+    case "cc": return `CC ${a.n} = ${a.v} · ch ${a.ch}`;
+    case "ccm": return `CC ${a.n} ${a.v} while held · ch ${a.ch}`;
+    case "cct": return `CC ${a.n} toggle ${a.v}/${a.off} · ch ${a.ch}`;
+    case "note": return `Note ${noteName(a.n)} held · ch ${a.ch}`;
+    case "notet": return `Note ${noteName(a.n)} toggle · ch ${a.ch}`;
+    case "pc": return `Program ${a.n} · ch ${a.ch}`;
+    case "pc+": return `Program up ${a.min}–${a.max} · ch ${a.ch}`;
+    case "pc-": return `Program down ${a.min}–${a.max} · ch ${a.ch}`;
+    case "bat": return "Battery level on LED";
+    case "off": return "Switch off";
+    default: return "–";
+  }
+}
+
+function markDirty() { dirty = true; $("dirty").hidden = false; renderPedal(); }
+
+// ------------------------------------------------------------ pedal picture
+function renderPedal() {
+  const n = cfg.buttons, svg = $("pedal");
+  if (sel >= n) sel = n - 1;
+  const W = 360, x0 = 30, w = 300, y0 = 30, h = 140;
+  let s = `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="16" fill="#2a3040"/>
+    <rect x="${x0+6}" y="${y0+6}" width="${w-12}" height="${h-12}" rx="12" fill="#323a4d"/>
+    <text x="${x0+18}" y="${y0+28}" font="600 13px system-ui" style="font:600 13px system-ui;fill:#9aa3b2;letter-spacing:.12em">TRAMPA</text>
+    <circle cx="${W/2}" cy="${y0+24}" r="6" fill="${mode === "midi" ? "#d61fa8" : "#2f6fd6"}" stroke="#151922" stroke-width="2"/>`;
+  for (let i = 0; i < n; i++) {
+    const cx = x0 + w * (i + 1) / (n + 1), cy = y0 + 86;
+    s += `<g class="sw${i === sel ? " sel" : ""}${live[i] ? " live" : ""}" data-i="${i}">
+      <circle class="ring" cx="${cx}" cy="${cy}" r="30"/>
+      <circle cx="${cx}" cy="${cy}" r="24" fill="#8c95a6"/>
+      <circle class="cap" cx="${cx}" cy="${cy}" r="17" fill="#c7ced9"/>
+      <text class="num" x="${cx}" y="${cy + 6}" style="fill:#20252f">${i + 1}</text></g>`;
+  }
+  svg.innerHTML = s;
+  svg.querySelectorAll(".sw").forEach(g => g.onclick = () => { sel = +g.dataset.i; render(); });
+  const lg = $("legend");
+  lg.innerHTML = "";
+  for (let i = 0; i < n; i++) {
+    const b = cfg[mode][i], li = document.createElement("li");
+    li.className = (i === sel ? "sel" : "") + (live[i] ? " live" : "");
+    li.innerHTML = `<b class="n">${i + 1}</b><div>${esc(describe(b.short))}<small>Long: ${esc(describe(b.long))}</small></div>`;
+    li.onclick = () => { sel = i; render(); };
+    lg.appendChild(li);
+  }
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+
+// ------------------------------------------------------------ action editor
+function numField(label, val, min, max, on, extra = "") {
+  const f = document.createElement("label");
+  f.className = "f";
+  f.innerHTML = `<span>${label}</span><input type="number" min="${min}" max="${max}" value="${val}">${extra}`;
+  const inp = f.querySelector("input");
+  inp.oninput = () => { let v = Math.round(+inp.value); if (isNaN(v)) return; v = Math.max(min, Math.min(max, v)); on(v); };
+  inp.onchange = () => { inp.value = Math.max(min, Math.min(max, Math.round(+inp.value) || min)); };
+  return f;
+}
+
+function selectField(label, options, val, on, wide) {
+  const f = document.createElement("label");
+  f.className = "f" + (wide ? " wide" : "");
+  f.innerHTML = `<span>${label}</span>`;
+  const s = document.createElement("select");
+  let group = null, parent = s;
+  for (const o of options) {
+    if (o.group && o.group !== group) { group = o.group; parent = document.createElement("optgroup"); parent.label = group; s.appendChild(parent); }
+    const op = document.createElement("option");
+    op.value = o.v; op.textContent = o.l;
+    parent.appendChild(op);
+  }
+  s.value = val;
+  s.onchange = () => on(s.value);
+  f.appendChild(s);
+  return f;
+}
+
+function renderPress(el, which) {
+  const b = cfg[mode][sel], a = b[which];
+  el.innerHTML = `<h3>${which === "short" ? "Short press" : "Long press"} <span class="tag">${which === "short" ? "tap" : "hold " + cfg.longMs + " ms"}</span></h3>`;
+  const typeSel = selectField("Sends", TYPES[mode].map(([v, l]) => ({ v, l })), a.t, v => {
+    const d = { key: A("key",{n:0x4E,m:0}), media: A("media",{n:0xCD}), cc: A("cc",{ch:1,n:80,v:127}), ccm: A("ccm",{ch:1,n:80,v:127,off:0}),
+      cct: A("cct",{ch:1,n:80,v:127,off:0}), note: A("note",{ch:1,n:60,v:100}), notet: A("notet",{ch:1,n:60,v:100}),
+      pc: A("pc",{ch:1,n:0}), "pc+": A("pc+",{ch:1,min:0,max:127}), "pc-": A("pc-",{ch:1,min:0,max:127}) }[v] || A(v);
+    if (a.ch && d.ch) d.ch = a.ch;
+    b[which] = d; markDirty(); renderEditor();
+  }, true);
+  el.appendChild(typeSel);
+  const fs = document.createElement("div");
+  fs.className = "fields";
+  const upd = k => v => { a[k] = v; markDirty(); if (k === "n" && (a.t === "note" || a.t === "notet")) renderEditor(); };
+  if (a.t === "key") {
+    fs.appendChild(selectField("Key", KEYS.map(k => ({ v: k.n, l: k.l, group: k.group })), a.n, v => { a.n = +v; markDirty(); }, true));
+    const c = document.createElement("div");
+    c.className = "f";
+    c.innerHTML = "<span>Together with</span>";
+    const box = document.createElement("div");
+    box.className = "checks";
+    for (const [bit, l] of MODS) {
+      const lab = document.createElement("label");
+      lab.innerHTML = `<input type="checkbox"${a.m & bit ? " checked" : ""}> ${l}`;
+      lab.querySelector("input").onchange = e => { a.m = e.target.checked ? (a.m | bit) : (a.m & ~bit); markDirty(); };
+      box.appendChild(lab);
+    }
+    c.appendChild(box);
+    fs.appendChild(c);
+  } else if (a.t === "media") {
+    fs.appendChild(selectField("Media key", MEDIA.map(([v, l]) => ({ v, l })), a.n, v => { a.n = +v; markDirty(); }, true));
+  } else if (["cc","ccm","cct"].includes(a.t)) {
+    fs.appendChild(numField("Channel", a.ch, 1, 16, upd("ch")));
+    fs.appendChild(numField("CC number", a.n, 0, 127, upd("n")));
+    fs.appendChild(numField(a.t === "cc" ? "Value" : "On value", a.v, 0, 127, upd("v")));
+    if (a.t !== "cc") fs.appendChild(numField("Off value", a.off, 0, 127, upd("off")));
+  } else if (a.t === "note" || a.t === "notet") {
+    fs.appendChild(numField("Channel", a.ch, 1, 16, upd("ch")));
+    fs.appendChild(numField("Note", a.n, 0, 127, upd("n"), `<span>${noteName(a.n)}</span>`));
+    fs.appendChild(numField("Velocity", a.v, 1, 127, upd("v")));
+  } else if (a.t === "pc") {
+    fs.appendChild(numField("Channel", a.ch, 1, 16, upd("ch")));
+    fs.appendChild(numField("Program (0–127)", a.n, 0, 127, upd("n")));
+  } else if (a.t === "pc+" || a.t === "pc-") {
+    fs.appendChild(numField("Channel", a.ch, 1, 16, upd("ch")));
+    fs.appendChild(numField("Lowest", a.min, 0, 127, v => { a.min = v; if (a.max < v) a.max = v; markDirty(); }));
+    fs.appendChild(numField("Highest", a.max, 0, 127, v => { a.max = v; if (a.min > v) a.min = v; markDirty(); }));
+  }
+  if (fs.children.length) el.appendChild(fs);
+}
+
+function renderEditor() {
+  $("btnTitle").textContent = `Footswitch ${sel + 1} · ${mode === "midi" ? "MIDI mode" : "keyboard mode"}`;
+  renderPress($("pressShort"), "short");
+  renderPress($("pressLong"), "long");
+  const b = cfg[mode][sel];
+  $("pressHint").textContent = b.long.t === "none"
+    ? "No long press: the short action is sent the moment you step on the switch and held while you hold it."
+    : "With a long press set, the short action is sent when you let go of the switch.";
+  if (mode === "midi" && (sel === 0 || sel === 1))
+    $("pressHint").textContent += " Footswitches 1 + 2 held together for three seconds switch Trampa off.";
+  renderPedal();
+}
+
+function renderSettings() {
+  $("buttons").value = cfg.buttons;
+  $("longMs").value = cfg.longMs; $("longMsV").textContent = ` ${cfg.longMs} ms`;
+  $("idleMin").value = cfg.idleMin; $("noConnMin").value = cfg.noConnMin;
+  $("ledLevel").value = cfg.ledLevel; $("ledLevelV").textContent = cfg.ledLevel ? ` ${cfg.ledLevel} %` : " off when connected (still flashes)";
+  $("battery").value = cfg.battery; $("vcal").value = cfg.vcal; $("apPass").value = cfg.apPass;
+  const p = $("preset"), prev = p.dataset.mode === mode ? p.value : "0";
+  p.innerHTML = PRESETS[mode].map(([l], i) => `<option value="${i}">${esc(l)}</option>`).join("");
+  p.value = prev; p.dataset.mode = mode;
+}
+
+function render() {
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.mode === mode));
+  renderSettings();
+  renderEditor();
+}
+
+// ------------------------------------------------------------ settings inputs
+const MINUTES = [[0,"Never"],[2,"2 minutes"],[5,"5 minutes"],[10,"10 minutes"],[15,"15 minutes"],[30,"30 minutes"],[45,"45 minutes"],[60,"1 hour"],[90,"1.5 hours"],[120,"2 hours"],[240,"4 hours"]];
+for (const id of ["idleMin","noConnMin"])
+  $(id).innerHTML = MINUTES.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+function ensureOption(id, v) {
+  const s = $(id);
+  if (![...s.options].some(o => +o.value === +v)) s.insertAdjacentHTML("beforeend", `<option value="${v}">${v} minutes</option>`);
+}
+$("buttons").onchange = e => { cfg.buttons = +e.target.value; markDirty(); renderEditor(); };
+$("longMs").oninput = e => { cfg.longMs = +e.target.value; $("longMsV").textContent = ` ${cfg.longMs} ms`; markDirty(); renderEditor(); };
+$("idleMin").onchange = e => { cfg.idleMin = +e.target.value; markDirty(); };
+$("noConnMin").onchange = e => { cfg.noConnMin = +e.target.value; markDirty(); };
+$("ledLevel").oninput = e => { cfg.ledLevel = +e.target.value; renderSettings(); markDirty(); };
+$("battery").onchange = e => { cfg.battery = e.target.value; markDirty(); };
+$("vcal").onchange = e => { const v = +e.target.value; if (v >= 0.8 && v <= 1.2) { cfg.vcal = v; markDirty(); } else e.target.value = cfg.vcal; };
+$("apPass").oninput = e => { cfg.apPass = e.target.value; markDirty(); };
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { mode = b.dataset.mode; render(); });
+$("applyPreset").onclick = () => { PRESETS[mode][+$("preset").value][1](cfg); markDirty(); render(); };
+
+// ------------------------------------------------------------ device API
+function msg(id, text, kind) { const m = $(id); m.textContent = text; m.className = "msg " + (kind || ""); }
+function status(text, kind) { $("statusText").textContent = text; $("status").className = "status " + (kind || ""); }
+
+function normalize(c) {
+  const d = defaults();
+  const out = Object.assign(d, c || {});
+  for (const m of ["keyboard","midi"]) {
+    out[m] = [0,1,2,3].map(i => {
+      const b = (c && c[m] && c[m][i]) || d[m][i];
+      return { short: Object.assign({ t: "none" }, b.short), long: Object.assign({ t: "none" }, b.long) };
+    });
+  }
+  ensureOption("idleMin", out.idleMin); ensureOption("noConnMin", out.noConnMin);
+  return out;
+}
+
+async function api(path, opts) {
+  const r = await fetch(path, Object.assign({ cache: "no-store" }, opts || {}));
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || r.statusText || "error " + r.status);
+  return j;
+}
+
+async function loadFromDevice() {
+  cfg = normalize(await api("/api/config"));
+  dirty = false; $("dirty").hidden = true;
+  render();
+}
+
+function checkPass() {
+  const l = (cfg.apPass || "").length;
+  if (l && (l < 8 || l > 32)) { msg("saveMsg", "The Wi-Fi password must be 8–32 characters, or empty for an open network.", "err"); return false; }
+  return true;
+}
+
+$("save").onclick = async () => {
+  if (!checkPass()) return;
+  try {
+    msg("saveMsg", "Saving…");
+    cfg = normalize(await api("/api/config", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cfg) }));
+    dirty = false; $("dirty").hidden = true; render();
+    msg("saveMsg", "Saved. The pedal uses the new settings right away (the LED flashes green).", "ok");
+  } catch (e) { msg("saveMsg", "Could not save: " + e.message, "err"); }
+};
+$("reload").onclick = async () => {
+  if (dirty && !confirm("Throw away your unsaved changes?")) return;
+  try { await loadFromDevice(); msg("saveMsg", "Loaded from the pedal.", "ok"); } catch (e) { msg("saveMsg", e.message, "err"); }
+};
+$("defaults").onclick = () => {
+  if (!confirm("Go back to the default settings? (Nothing is saved to the pedal until you press Save.)")) return;
+  cfg = defaults(); markDirty(); render();
+};
+$("export").onclick = () => {
+  const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "trampa-settings.json"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+$("import").onclick = () => $("importFile").click();
+$("importFile").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { cfg = normalize(JSON.parse(await f.text())); markDirty(); render(); msg("saveMsg", `Imported ${f.name}.` + (online ? " Press Save to store it in the pedal." : ""), "ok"); }
+  catch (err) { msg("saveMsg", "That file is not Trampa settings: " + err.message, "err"); }
+  e.target.value = "";
+};
+$("unpair").onclick = async () => {
+  if (!confirm("Forget all paired phones, tablets and computers? Remove Trampa from their Bluetooth lists too, then pair again.")) return;
+  try { await api("/api/unpair", { method: "POST" }); msg("devMsg", "Done. Pairings are cleared the next time Trampa starts in keyboard or MIDI mode.", "ok"); }
+  catch (e) { msg("devMsg", e.message, "err"); }
+};
+$("off").onclick = async () => {
+  if (dirty && !confirm("You have unsaved changes. Switch off anyway?")) return;
+  try { await api("/api/off", { method: "POST" }); } catch (e) {}
+  online = false; status("Switched off", ""); setOnline(false);
+};
+$("fw").onchange = () => { $("flash").disabled = !online || !$("fw").files.length; };
+$("flash").onclick = () => {
+  const f = $("fw").files[0]; if (!f) return;
+  if (!/\.bin$/i.test(f.name)) { msg("devMsg", "Choose the .bin file from a Trampa release.", "err"); return; }
+  const fd = new FormData(); fd.append("firmware", f, f.name);
+  const x = new XMLHttpRequest();
+  $("fwProg").hidden = false; $("fwProg").value = 0; $("flash").disabled = true;
+  msg("devMsg", "Uploading… keep this page open and don’t switch off the pedal.");
+  x.upload.onprogress = e => { if (e.lengthComputable) $("fwProg").value = e.loaded * 100 / e.total; };
+  x.onload = () => {
+    if (x.status === 200) { msg("devMsg", "Firmware updated. Trampa switches off now – step on a footswitch to start the new version.", "ok"); setOnline(false); status("Updated, switched off", ""); }
+    else { let e = ""; try { e = JSON.parse(x.responseText).error; } catch (_) {} msg("devMsg", "Update failed: " + (e || x.status), "err"); $("flash").disabled = false; }
+  };
+  x.onerror = () => { msg("devMsg", "Upload failed. Try again.", "err"); $("flash").disabled = false; };
+  x.open("POST", "/api/update"); x.send(fd);
+};
+
+function setOnline(on) {
+  online = on;
+  for (const id of ["save","reload","unpair","off"]) $(id).disabled = !on;
+  $("flash").disabled = !on || !$("fw").files.length;
+  $("offline").hidden = on;
+  $("deviceCard").hidden = !on;
+}
+
+let polling = false;
+async function poll() {
+  if (!online || polling) return;
+  polling = true;
+  try {
+    const s = await api("/api/state");
+    const bat = s.battery >= 0 ? ` · battery ${s.battery} % (${s.vbat.toFixed(2)} V)` : " · on USB power";
+    status(`Connected to ${s.name} · firmware ${s.fw}${bat}`, "on");
+    const nl = s.pressed || [0,0,0,0];
+    if (nl.join() !== live.join()) {
+      const pressed = nl.findIndex((v, i) => v && !live[i]);
+      live = nl;
+      if (pressed >= 0 && pressed < cfg.buttons) { sel = pressed; renderEditor(); } else renderPedal();
+    }
+  } catch (e) { status("Lost contact with Trampa", "err"); }
+  polling = false;
+}
+
+window.addEventListener("beforeunload", e => { if (dirty && online) { e.preventDefault(); e.returnValue = ""; } });
+
+(async function start() {
+  render();
+  if (location.protocol === "http:") {
+    try {
+      const s = await api("/api/state");
+      if (s && s.fw) {
+        setOnline(true);
+        await loadFromDevice();
+        mode = s.lastMode === "midi" ? "midi" : "keyboard";
+        render();
+        poll();
+        setInterval(poll, 400);
+        return;
+      }
+    } catch (e) {}
+  }
+  setOnline(false);
+  status("File mode – no pedal connected", "");
+})();
+</script>
+</body>
+</html>
