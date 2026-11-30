@@ -21,54 +21,67 @@ and a long press, and you set them all up in a web editor that the pedal serves 
   keyboard).
 - **9 V battery** or a **Li-ion cell with USB-C charging**.
 
-![Wiring](hardware/wiring.svg)
+**Contents:** [Building Trampa](#building-trampa) · [Using it](#using-it) · [The editor](#the-editor) ·
+[Updating the firmware](#updating-the-firmware) · [For developers](#for-developers) · [Credits](#credits) ·
+[Support](#support) · [License](#license)
 
-## Using it
+## Building Trampa
 
-| To | Do this | LED |
+The [build and user manual (PDF)](docs/Trampa-manual.pdf) has all of this on A4, with an actual-size drilling template,
+the first installation, pairing with phones, tablets and computers, and every setting in the editor. More about the
+power switch and battery life is in [hardware/README.md](hardware/README.md).
+
+### 1. What you build
+
+The power runs through a chain of four parts. Only one of them is something you build yourself:
+
+**9 V battery → power switch board → regulator → ESP32 board**
+
+| Part | What you do |
+|---|---|
+| 9 V battery (or Li-ion cell with charger) | Nothing to build – solder the clip: red to BAT+, black to GND on the power switch board |
+| **Power switch board** | **You build it** on a small piece of stripboard: Q1, Q2, R1, R3–R6 and C1. It switches everything on when you step on a footswitch, and fully off again |
+| Regulator (Pololu S7V8F3) | Ready-made – solder three wires: VIN from VSW on the power switch board, GND, VOUT to 3V3 on the ESP32 board |
+| ESP32 board | Ready-made – flash the firmware, then wire the footswitches, LED and power to it |
+
+The footswitches each get two small diodes soldered straight onto their lugs, and the LED gets its three
+resistors soldered onto its legs – no extra board for those.
+
+#### Parts list
+
+| Qty | Part | Notes |
 |---|---|---|
-| Switch on | Step on any footswitch for about half a second | White, then the mode’s colour and the battery level |
-| Keyboard mode | Hold footswitch **1** while switching on, until the LED changes | Blue |
-| MIDI mode | Hold footswitch **2** while switching on | Magenta |
-| Config mode | Hold footswitches **1 + 2** while switching on | Cyan, breathing |
-| Same mode as last time | Just a short press | |
-| Switch off | Hold footswitches **1 + 2** for three seconds, a footswitch set to *Switch off*, or wait for the idle timer | Red fade |
+| 1 | ESP32 board: ESP32-WROOM-32U devkit, 38 pins, CP2102, micro-USB | The **U** module has no antenna of its own – it needs the pigtail and antenna below. Get one without soldered pin headers if you can, it saves height. |
+| 1 | U.FL (IPEX) to SMA female bulkhead pigtail, 10–15 cm | The aluminium box blocks radio, so the antenna must sit outside. |
+| 1 | 2.4 GHz antenna with SMA male, short stub type | Same kind as on the ESPHome Bluetooth proxies. |
+| 1 | [Hammond 1590B](https://www.hammfg.com/part/1590B) (about 112 × 60 × 31 mm) | |
+| 2–4 | Momentary footswitch, normally open, soft-touch (12 mm hole) | Not latching! “Soft-touch” ones are quiet and short. |
+| 1 | [Pololu S7V8F3](https://www.pololu.com/product/2122), 3.3 V step-up/step-down regulator, 1 A | Works from 2.7 to 11.8 V, so it runs on a 9 V battery and on a Li-ion cell all the way down. Very low idle current. |
+| 1 | Q1: AO3401A P-channel MOSFET, SOT-23 | Logic level, Vgs max ±12 V (fine at 9 V). Solder it to a small SOT-23 adapter board. |
+| 1 | Q2: 2N7000 N-channel MOSFET, TO-92 | A BS170 works too. |
+| 2 per switch | D1–D8: BAT43 Schottky diodes (DO-35) | Two per footswitch. BAT85 or BAT42 also work. Low forward voltage matters here. |
+| 3 | 100 kΩ (R1, R4, R5) | |
+| 1 | 22 kΩ, 1 % (R6) | Battery divider. |
+| 1 | 1 kΩ (R3) | |
+| 1 | C1: 100 nF ceramic | Across R6. |
+| 1 | C2: 100 µF, 6.3 V or more, electrolytic | From 3.3 V to GND right at the ESP32 board, takes the Wi-Fi / Bluetooth current peaks. |
+| 1 | 5 mm RGB LED, common cathode, diffused, + 5 mm LED bezel | One LED with three colours inside (red, green, blue) and four legs. For a common-anode LED set `LED_COMMON_ANODE 1` in `config.h` and connect the common leg to 3.3 V. |
+| 1 | 220 Ω (R7) | Series resistor for the RGB LED’s **red** leg. |
+| 2 | 47 Ω (R8, R9) | Series resistors for the RGB LED’s **green** and **blue** legs. Change the three to balance the colours or the brightness. |
+| 1 | 9 V battery clip and a strap or velcro | 9 V version. |
+| – | Small perfboard, thin silicone wire, heat shrink, foam tape | |
 
-The LED blinks while waiting for a connection and stays on when connected. After switching on it shows
-the battery: 3 green blinks = over half full, 2 yellow = 20–50 %, 1 red = under 20 %. A red flash every
-ten seconds means the battery is almost empty; when it is empty the pedal switches off to protect it.
+**Li-ion version instead of 9 V:**
 
-**Short and long press.** A footswitch without a long-press action sends straight away and holds while
-you hold it (keys repeat, notes sustain). With a long-press action, the short action is sent when you let
-go, and the long one once you have held it for the long-press time (600 ms by default).
+| Qty | Part | Notes |
+|---|---|---|
+| 1 | TP4056 USB-C charger module **with protection** (DW01 + MOSFETs, pins B+ B− OUT+ OUT−) | OUT+ goes where the 9 V + would go, OUT− to GND. Charges while you play. |
+| 1 | 1S LiPo / Li-ion cell, 1000–2000 mAh | A flat pouch cell (for example 103450, about 34 × 50 × 10 mm) fits the 1590B much better than an 18650. |
 
-**Pairing.** Pair *Trampa Keys* in the Bluetooth settings like any keyboard. *Trampa MIDI* is connected
-from the music app (or Audio MIDI Setup on a Mac, or a BLE MIDI connect app on Android). The two modes
-use different Bluetooth addresses, so a phone keeps them apart.
+### 2. Install the firmware
 
-**Side B.** Start Trampa in keyboard mode, open the foot switch settings in Side B and step on the switch
-when it asks. Any key works.
-
-## The editor
-
-Start the pedal in config mode, join the Wi-Fi **Trampa-xxxx** (default password `footswitch`, change it
-in the editor) and open **http://192.168.4.1** – many phones open it by themselves. There you can:
-
-- choose what each footswitch sends on a short and a long press, in keyboard and MIDI mode,
-- use quick set-ups (page turner with Page Up / Down or arrows, media keys, CC toggles, notes, programs),
-- set the number of footswitches, long-press time, auto power-off, LED brightness and battery type,
-- watch the footswitches light up when you step on them (handy to test the wiring),
-- export and import settings as a file, forget Bluetooth pairings and update the firmware.
-
-The same editor is online at **https://jonsolberg.github.io/trampa/** – open it without a pedal to plan a
-set-up and export it to a file, then import it on the pedal.
-
-## Installing the firmware
-
-### The first time: over USB
-
-Do this before the ESP32 goes into the box, with nothing else connected to it. You only do it once –
-later versions go over Wi-Fi.
+Do this first, over USB, before the ESP32 board goes into the box and with nothing else connected to it.
+You only do it once – later versions go over Wi-Fi (see [Updating the firmware](#updating-the-firmware)).
 
 **You need:** the ESP32 board, a micro-USB cable that carries data (not a charge-only cable) and a
 computer. There are two ways; the first needs no [Arduino IDE](https://www.arduino.cc/en/software).
@@ -115,89 +128,9 @@ computer. There are two ways; the first needs no [Arduino IDE](https://www.ardui
 
 Unplug the USB cable and plug it in again. On a phone, open the Bluetooth settings: **Trampa Keys** shows up
 in the list (the pedal starts in keyboard mode the first time). It switches itself off again after five
-minutes without a connection. Now build it into the box.
+minutes without a connection. Now go on with the wiring.
 
-### Later updates: over Wi-Fi
-
-1. Download the newest `trampa-x.y.z-update.bin` from [`firmware/bin`](firmware/bin) (or, if you build
-   it yourself, use *Sketch → Export Compiled Binary* in the Arduino IDE and take `trampa.ino.bin`).
-2. Start the pedal in config mode (hold footswitches 1 + 2 while switching on, the LED turns cyan), join
-   the Wi-Fi **Trampa-xxxx** and open **http://192.168.4.1**.
-3. Under *Firmware update*, choose the file and press **Update firmware**. The pedal switches off when it is
-   done; step on a footswitch to start the new version. Your settings are kept.
-
-Use the **-update.bin** file for this, not the -full.bin file.
-
-### For developers
-
-If you change the editor (`editor/index.html`), run `python3 tools/build_editor.py` to pack it into
-`firmware/trampa/editor_html.h` and copy it to `docs/`. Pins, timing and the device name are in
-`firmware/trampa/config.h`.
-
-## Hardware
-
-| ESP32 pin | Connected to |
-|---|---|
-| IO32, IO33, IO25, IO26 | Footswitches 1–4, each through its own BAT43 diode (band towards the switch) |
-| IO27 | Power hold: R3 to the gate of Q2 |
-| IO34 | Battery voltage from the R5 / R6 divider |
-| IO16, IO17, IO18 | RGB LED red / green / blue through R7 / R8 / R9 |
-| 3V3, GND | Regulator output, common ground |
-
-### What you build
-
-The power runs through a chain of four parts. Only one of them is something you build yourself:
-
-**9 V battery → power switch board → regulator → ESP32 board**
-
-| Part | What you do |
-|---|---|
-| 9 V battery (or Li-ion cell with charger) | Nothing to build – solder the clip: red to BAT+, black to GND on the power switch board |
-| **Power switch board** | **You build it** on a small piece of stripboard: Q1, Q2, R1, R3–R6 and C1. It switches everything on when you step on a footswitch, and fully off again |
-| Regulator (Pololu S7V8F3) | Ready-made – solder three wires: VIN from VSW on the power switch board, GND, VOUT to 3V3 on the ESP32 board |
-| ESP32 board | Ready-made – flash the firmware, then wire the footswitches, LED and power to it |
-
-The footswitches each get two small diodes soldered straight onto their lugs, and the LED gets its three
-resistors soldered onto its legs – no extra board for those.
-
-### Build guide
-
-The [build and user manual (PDF)](docs/Trampa-manual.pdf) has all of this on A4, with an actual-size drilling template,
-the first installation, pairing with phones, tablets and computers, and every setting in the editor. More about the
-power switch and battery life is in [hardware/README.md](hardware/README.md).
-
-#### Parts
-
-| Qty | Part | Notes |
-|---|---|---|
-| 1 | ESP32 board: ESP32-WROOM-32U devkit, 38 pins, CP2102, micro-USB | The **U** module has no antenna of its own – it needs the pigtail and antenna below. Get one without soldered pin headers if you can, it saves height. |
-| 1 | U.FL (IPEX) to SMA female bulkhead pigtail, 10–15 cm | The aluminium box blocks radio, so the antenna must sit outside. |
-| 1 | 2.4 GHz antenna with SMA male, short stub type | Same kind as on the ESPHome Bluetooth proxies. |
-| 1 | [Hammond 1590B](https://www.hammfg.com/part/1590B) (about 112 × 60 × 31 mm) | |
-| 2–4 | Momentary footswitch, normally open, soft-touch (12 mm hole) | Not latching! “Soft-touch” ones are quiet and short. |
-| 1 | [Pololu S7V8F3](https://www.pololu.com/product/2122), 3.3 V step-up/step-down regulator, 1 A | Works from 2.7 to 11.8 V, so it runs on a 9 V battery and on a Li-ion cell all the way down. Very low idle current. |
-| 1 | Q1: AO3401A P-channel MOSFET, SOT-23 | Logic level, Vgs max ±12 V (fine at 9 V). Solder it to a small SOT-23 adapter board. |
-| 1 | Q2: 2N7000 N-channel MOSFET, TO-92 | A BS170 works too. |
-| 2 per switch | D1–D8: BAT43 Schottky diodes (DO-35) | Two per footswitch. BAT85 or BAT42 also work. Low forward voltage matters here. |
-| 3 | 100 kΩ (R1, R4, R5) | |
-| 1 | 22 kΩ, 1 % (R6) | Battery divider. |
-| 1 | 1 kΩ (R3) | |
-| 1 | C1: 100 nF ceramic | Across R6. |
-| 1 | C2: 100 µF, 6.3 V or more, electrolytic | From 3.3 V to GND right at the ESP32 board, takes the Wi-Fi / Bluetooth current peaks. |
-| 1 | 5 mm RGB LED, common cathode, diffused, + 5 mm LED bezel | One LED with three colours inside (red, green, blue) and four legs. For a common-anode LED set `LED_COMMON_ANODE 1` in `config.h` and connect the common leg to 3.3 V. |
-| 1 | 220 Ω (R7) | Series resistor for the RGB LED’s **red** leg. |
-| 2 | 47 Ω (R8, R9) | Series resistors for the RGB LED’s **green** and **blue** legs. Change the three to balance the colours or the brightness. |
-| 1 | 9 V battery clip and a strap or velcro | 9 V version. |
-| – | Small perfboard, thin silicone wire, heat shrink, foam tape | |
-
-**Li-ion version instead of 9 V:**
-
-| Qty | Part | Notes |
-|---|---|---|
-| 1 | TP4056 USB-C charger module **with protection** (DW01 + MOSFETs, pins B+ B− OUT+ OUT−) | OUT+ goes where the 9 V + would go, OUT− to GND. Charges while you play. |
-| 1 | 1S LiPo / Li-ion cell, 1000–2000 mAh | A flat pouch cell (for example 103450, about 34 × 50 × 10 mm) fits the 1590B much better than an 18650. |
-
-#### Wiring
+### 3. Wiring
 
 <img src="hardware/wiring.svg" alt="Wiring: 9 V battery through the AO3401A soft-latch switch and the S7V8F3 regulator to the ESP32's 3V3; four footswitches each with two BAT43 diodes to their GPIO and the GATE line; RGB LED on IO16–18; battery divider on IO34" width="900">
 
@@ -209,17 +142,26 @@ that says where it goes:
 Stepping on any footswitch pulls the GATE line low and switches the pedal on; the firmware then holds it on through
 IO27 and Q2, and switches it fully off by letting go of IO27.
 
-#### Drilling
+#### Which ESP32 pin does what
+
+| ESP32 pin | Connected to |
+|---|---|
+| IO32, IO33, IO25, IO26 | Footswitches 1–4, each through its own BAT43 diode (band towards the switch) |
+| IO27 | Power hold: R3 to the gate of Q2 |
+| IO34 | Battery voltage from the R5 / R6 divider |
+| IO16, IO17, IO18 | RGB LED red / green / blue through R7 / R8 / R9 |
+| 3V3, GND | Regulator output, common ground |
+
+### 4. Drilling
 
 <img src="hardware/drilling.svg" alt="Drilling templates for a 1590B: three 12 mm switch holes 28 mm apart (or four 24 mm apart) on a line 36–38 mm from the back, an 8 mm LED hole in the middle 15 mm from the back, a 6.5 mm SMA hole on the right end and a USB-C slot on the left end" width="700">
 
-Print page 8 of the manual for an actual-size template, and check the hole sizes against your own parts. Lay all the
+Print page 9 of the manual for an actual-size template, and check the hole sizes against your own parts. Lay all the
 parts in the box before you drill: the footswitch bodies take most of the depth under the switch row.
 
-#### Step by step
+### 5. Putting it together
 
-1. **Flash the ESP32 first** (see [Installing the firmware](#the-first-time-over-usb)), while it is still loose on the desk.
-   After that, updates go over Wi-Fi.
+1. **Firmware.** Make sure the ESP32 board has its firmware ([step 2](#2-install-the-firmware)) – it is much easier before it goes in the box.
 2. **Drill.** Tape on the template, centre-punch, drill pilot holes and open them with a step bit: 12 mm for the
    switches, 8 mm for the LED bezel, 6.5 mm for the SMA bulkhead. File the USB-C slot for the Li-ion version. Deburr.
 3. **Mount** the footswitches, the LED bezel and the SMA bulkhead.
@@ -234,7 +176,7 @@ parts in the box before you drill: the footswitch bodies take most of the depth 
 9. **Antenna.** Press the U.FL plug straight onto the module and route the pigtail away from the regulator.
 10. **Insulate and fix** with tape under the ESP32 board and on the back of the switches, foam tape for the boards and battery.
 
-#### Before you power it up
+### 6. Before you power it up
 
 - Check with a multimeter that there is no short between the battery + and GND, or between 3V3 and GND.
 - Battery in, nothing pressed: VSW (after Q1) should be 0 V.
@@ -242,6 +184,65 @@ parts in the box before you drill: the footswitch bodies take most of the depth 
   the LED fades red and everything switches off.
 
 Then start it in config mode and step on each footswitch – it lights up in the editor, which tests the wiring.
+
+## Using it
+
+| To | Do this | LED |
+|---|---|---|
+| Switch on | Step on any footswitch for about half a second | White, then the mode’s colour and the battery level |
+| Keyboard mode | Hold footswitch **1** while switching on, until the LED changes | Blue |
+| MIDI mode | Hold footswitch **2** while switching on | Magenta |
+| Config mode | Hold footswitches **1 + 2** while switching on | Cyan, breathing |
+| Same mode as last time | Just a short press | |
+| Switch off | Hold footswitches **1 + 2** for three seconds, a footswitch set to *Switch off*, or wait for the idle timer | Red fade |
+
+The LED blinks while waiting for a connection and stays on when connected. After switching on it shows
+the battery: 3 green blinks = over half full, 2 yellow = 20–50 %, 1 red = under 20 %. A red flash every
+ten seconds means the battery is almost empty; when it is empty the pedal switches off to protect it.
+
+**Short and long press.** A footswitch without a long-press action sends straight away and holds while
+you hold it (keys repeat, notes sustain). With a long-press action, the short action is sent when you let
+go, and the long one once you have held it for the long-press time (600 ms by default).
+
+**Pairing.** Pair *Trampa Keys* in the Bluetooth settings like any keyboard. *Trampa MIDI* is connected
+from the music app (or Audio MIDI Setup on a Mac, or a BLE MIDI connect app on Android). The two modes
+use different Bluetooth addresses, so a phone keeps them apart.
+
+**Side B.** Start Trampa in keyboard mode, open the foot switch settings in Side B and step on the switch
+when it asks. Any key works.
+
+## The editor
+
+Start the pedal in config mode, join the Wi-Fi **Trampa-xxxx** (default password `footswitch`, change it
+in the editor) and open **http://192.168.4.1** – many phones open it by themselves. There you can:
+
+- choose what each footswitch sends on a short and a long press, in keyboard and MIDI mode,
+- use quick set-ups (page turner with Page Up / Down or arrows, media keys, CC toggles, notes, programs),
+- set the number of footswitches, long-press time, auto power-off, LED brightness and battery type,
+- watch the footswitches light up when you step on them (handy to test the wiring),
+- export and import settings as a file, forget Bluetooth pairings and update the firmware.
+
+The same editor is online at **https://jonsolberg.github.io/trampa/** – open it without a pedal to plan a
+set-up and export it to a file, then import it on the pedal.
+
+## Updating the firmware
+
+New versions are installed over Wi-Fi – no cable, no Arduino IDE.
+
+1. Download the newest `trampa-x.y.z-update.bin` from [`firmware/bin`](firmware/bin) (or, if you build
+   it yourself, use *Sketch → Export Compiled Binary* in the Arduino IDE and take `trampa.ino.bin`).
+2. Start the pedal in config mode (hold footswitches 1 + 2 while switching on, the LED turns cyan), join
+   the Wi-Fi **Trampa-xxxx** and open **http://192.168.4.1**.
+3. Under *Firmware update*, choose the file and press **Update firmware**. The pedal switches off when it is
+   done; step on a footswitch to start the new version. Your settings are kept.
+
+Use the **-update.bin** file for this, not the -full.bin file.
+
+## For developers
+
+If you change the editor (`editor/index.html`), run `python3 tools/build_editor.py` to pack it into
+`firmware/trampa/editor_html.h` and copy it to `docs/`. Pins, timing and the device name are in
+`firmware/trampa/config.h`.
 
 ## Credits
 

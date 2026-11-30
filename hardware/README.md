@@ -1,10 +1,21 @@
 # Trampa – hardware
 
-![Wiring](wiring.svg)
+More detail for building Trampa, in the order you build it. The short version is in the
+[build guide in the main README](../README.md#building-trampa), and everything is also in the
+[build and user manual (PDF)](../docs/Trampa-manual.pdf).
 
-The same in pictures, with a label on every wire:
+## What you build
 
-![Wiring in pictures](wiring-pictorial.svg)
+The power runs through a chain of four parts. Only the power switch board is something you build yourself:
+
+**9 V battery → power switch board → regulator → ESP32 board**
+
+- **Battery:** nothing to build – solder the clip on: red to BAT+, black to GND on the power switch board.
+- **Power switch board:** you build it on a small piece of stripboard (Q1, Q2, R1, R3–R6, C1).
+- **Regulator:** a ready-made Pololu board – three wires: VIN, GND, VOUT.
+- **ESP32 board:** ready-made – install the firmware, then wire it up.
+
+The footswitch diodes go straight onto the switch lugs and the LED resistors onto the LED legs.
 
 ## Parts list
 
@@ -39,6 +50,33 @@ The same in pictures, with a label on every wire:
 
 In the editor, set **Battery** to *Li-ion* so the battery percentage is right.
 
+## Firmware first
+
+Install the firmware while the ESP32 board is still loose on the desk, over USB – see
+[Install the firmware](../README.md#2-install-the-firmware) in the main README.
+
+## Wiring
+
+![Wiring](wiring.svg)
+
+The same in pictures, with a label on every wire:
+
+![Wiring in pictures](wiring-pictorial.svg)
+
+## Pins
+
+| ESP32 | Goes to |
+|---|---|
+| 3V3 | S7V8F3 VOUT, C2 + |
+| GND (both sides) | Common ground |
+| IO32 / IO33 / IO25 / IO26 | Footswitch 1 / 2 / 3 / 4 through D1 / D3 / D5 / D7 (anode on the ESP32 side) |
+| IO27 | R3 → Q2 gate (R4 100 k to GND) – power hold |
+| IO34 | Battery divider R5 / R6 |
+| IO16 / IO17 / IO18 | LED red / green / blue through R7 / R8 / R9 |
+
+All of these are free on the 38-pin ESP32 board and none of them are boot strapping pins. If your board
+labels its pins as D32, P32 or G32, it is the same pin.
+
 ## How the power switch works
 
 Q1 sits between the battery and everything else. R1 holds its gate at the battery voltage, so it is
@@ -58,34 +96,20 @@ again to restart.
 
 ## Building
 
-1. **Flash the ESP32 first**, before it goes in the box (see the main README). After that you
-   update over Wi-Fi from the editor, so the USB port never needs to be reachable.
+1. **Firmware first.** Install it while the ESP32 board is still loose (see [Firmware first](#firmware-first)).
+   After that you update over Wi-Fi from the editor, so the USB port never needs to be reachable.
 2. Test on the bench: connect the footswitches, LED, regulator and power switch board with the battery, check that a
    press switches on (LED white, then blue), that the battery level blinks, and that holding
    footswitches 1 + 2 for three seconds switches it off. Start it in config mode and watch the
    switches light up in the editor.
 3. Drill the box. With three switches, a row along the long side about 28 mm apart works; four
-   switches need about 23 mm spacing, which is tight for feet – three is the sweet spot for a 1590B.
-   The LED goes above the row, the SMA bulkhead (6.5 mm hole) on the back side so the antenna points
-   away from you. For the Li-ion version, add a slot for the USB-C charging port.
+   switches need about 24 mm spacing, which is tight for feet – three is the sweet spot for a 1590B.
+   The LED goes above the row, the SMA bulkhead (6.5 mm hole) on the right end, so the antenna stands
+   beside the pedal. For the Li-ion version, add a slot for the USB-C charging port.
 4. Fit the parts. Space is tight with the 9 V battery: keep the ESP32 board flat (no pin headers), put the
    power switch board on a small piece of stripboard, and insulate everything from the box with tape.
 5. Measure the battery voltage with a multimeter and set **Battery calibration** in the editor
    (measured on the multimeter ÷ shown in the editor).
-
-## Pins
-
-| ESP32 | Goes to |
-|---|---|
-| 3V3 | S7V8F3 VOUT, C2 + |
-| GND (both sides) | Common ground |
-| IO32 / IO33 / IO25 / IO26 | Footswitch 1 / 2 / 3 / 4 through D1 / D3 / D5 / D7 (anode on the ESP32 side) |
-| IO27 | R3 → Q2 gate (R4 100 k to GND) – power hold |
-| IO34 | Battery divider R5 / R6 |
-| IO16 / IO17 / IO18 | LED red / green / blue through R7 / R8 / R9 |
-
-All of these are free on the 38-pin ESP32 board and none of them are boot strapping pins. If your board
-labels its pins as D32, P32 or G32, it is the same pin.
 
 ## Battery life
 
