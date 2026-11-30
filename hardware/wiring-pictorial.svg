@@ -36,39 +36,35 @@
 <circle cx="508" cy="348" r="20" fill="#e9eef7" stroke="#6b7485" stroke-width="2"/><circle cx="508" cy="348" r="12" fill="#fff" stroke="#aab3c2"/>
 <text x="474" y="346" font-size="14" fill="#1b2030" text-anchor="end" font-weight="700">RGB LED</text>
 <text x="474" y="363" font-size="12.5" fill="#5f6878" text-anchor="end" font-weight="400">(longest leg = −)</text>
-<line x1="499.0" y1="358" x2="478" y2="374" stroke="#9aa3b2" stroke-width="3"/>
-<line x1="505.0" y1="358" x2="498" y2="384" stroke="#9aa3b2" stroke-width="3"/>
-<line x1="511.0" y1="358" x2="518" y2="374" stroke="#9aa3b2" stroke-width="3"/>
-<line x1="517.0" y1="358" x2="538" y2="374" stroke="#9aa3b2" stroke-width="3"/>
-<line x1="499.0" y1="338" x2="478" y2="320" stroke="#9aa3b2" stroke-width="3"/>
-<circle cx="478" cy="320" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
-<polyline points="478,320 478,214 806,214" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="478,320 478,214 806,214" fill="none" stroke="#e03131" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="666" y="206" width="44" height="16" rx="7" fill="#e8d5b0" stroke="#8a6d3b" stroke-width="1.2"/>
-<rect x="806" y="199" width="125.19999999999999" height="30" rx="15" fill="#e03131"/>
-<text x="868.6" y="219.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">220 Ω → IO16</text>
-<line x1="505.0" y1="338" x2="498" y2="312" stroke="#9aa3b2" stroke-width="3"/>
-<circle cx="498" cy="312" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
-<polyline points="498,312 498,242 806,242" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="498,312 498,242 806,242" fill="none" stroke="#1f1f1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="494.5" y1="334" x2="463" y2="318" stroke="#9aa3b2" stroke-width="3"/>
+<circle cx="463" cy="318" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
+<polyline points="463,318 463,210 806,210" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="463,318 463,210 806,210" fill="none" stroke="#e03131" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="586" y="202" width="44" height="16" rx="7" fill="#e8d5b0" stroke="#8a6d3b" stroke-width="1.2"/>
+<rect x="806" y="195" width="125.19999999999999" height="30" rx="15" fill="#e03131"/>
+<text x="868.6" y="215.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">220 Ω → IO16</text>
+<line x1="503.5" y1="334" x2="493" y2="318" stroke="#9aa3b2" stroke-width="3"/>
+<circle cx="493" cy="318" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
+<polyline points="493,318 493,242 806,242" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="493,318 493,242 806,242" fill="none" stroke="#1f1f1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <rect x="806" y="227" width="65.0" height="30" rx="15" fill="#1f1f1f"/>
 <text x="838.5" y="247.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">→ GND</text>
-<line x1="511.0" y1="338" x2="518" y2="320" stroke="#9aa3b2" stroke-width="3"/>
-<circle cx="518" cy="320" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
-<polyline points="518,320 518,270 806,270" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="518,320 518,270 806,270" fill="none" stroke="#2b9a43" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="626" y="262" width="44" height="16" rx="7" fill="#e8d5b0" stroke="#8a6d3b" stroke-width="1.2"/>
-<rect x="806" y="255" width="116.6" height="30" rx="15" fill="#2b9a43"/>
-<text x="864.3" y="275.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">47 Ω → IO17</text>
-<line x1="517.0" y1="338" x2="538" y2="320" stroke="#9aa3b2" stroke-width="3"/>
-<circle cx="538" cy="320" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
-<polyline points="538,320 538,298 806,298" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="538,320 538,298 806,298" fill="none" stroke="#1c74d4" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="606" y="290" width="44" height="16" rx="7" fill="#e8d5b0" stroke="#8a6d3b" stroke-width="1.2"/>
-<rect x="806" y="283" width="116.6" height="30" rx="15" fill="#1c74d4"/>
-<text x="864.3" y="303.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">47 Ω → IO18</text>
-<text x="552" y="346" font-size="14" fill="#1b2030" text-anchor="start" font-weight="700">R · − · G · B</text>
-<text x="552" y="363" font-size="12.5" fill="#5f6878" text-anchor="start" font-weight="400">legs left to right</text>
+<line x1="512.5" y1="334" x2="523" y2="318" stroke="#9aa3b2" stroke-width="3"/>
+<circle cx="523" cy="318" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
+<polyline points="523,318 523,274 806,274" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="523,318 523,274 806,274" fill="none" stroke="#2b9a43" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="586" y="266" width="44" height="16" rx="7" fill="#e8d5b0" stroke="#8a6d3b" stroke-width="1.2"/>
+<rect x="806" y="259" width="116.6" height="30" rx="15" fill="#2b9a43"/>
+<text x="864.3" y="279.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">47 Ω → IO17</text>
+<line x1="521.5" y1="334" x2="553" y2="318" stroke="#9aa3b2" stroke-width="3"/>
+<circle cx="553" cy="318" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
+<polyline points="553,318 553,306 806,306" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="553,318 553,306 806,306" fill="none" stroke="#1c74d4" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="586" y="298" width="44" height="16" rx="7" fill="#e8d5b0" stroke="#8a6d3b" stroke-width="1.2"/>
+<rect x="806" y="291" width="116.6" height="30" rx="15" fill="#1c74d4"/>
+<text x="864.3" y="311.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">47 Ω → IO18</text>
+<text x="568" y="350" font-size="14" fill="#1b2030" text-anchor="start" font-weight="700">legs: R · − · G · B</text>
+<text x="568" y="367" font-size="12.5" fill="#5f6878" text-anchor="start" font-weight="400">resistors close to the legs</text>
 <circle cx="732" cy="476" r="56" fill="#b8bfca" stroke="#6b7485" stroke-width="2"/>
 <circle cx="732" cy="476" r="38" fill="#2a2f3a"/>
 <text x="732" y="412" font-size="16" fill="#1b2030" text-anchor="middle" font-weight="700">Footswitch 1</text>
@@ -156,6 +152,11 @@
 <text x="1136" y="484" font-size="15" fill="#1b2030" text-anchor="start" font-weight="700">4th footswitch</text>
 <text x="1136" y="504" font-size="14" fill="#5f6878" text-anchor="start" font-weight="400">Wired like the others,</text>
 <text x="1136" y="523" font-size="14" fill="#5f6878" text-anchor="start" font-weight="400">to IO26.</text>
+<text x="1136" y="550" font-size="15" fill="#1b2030" text-anchor="start" font-weight="700">3PDT footswitch?</text>
+<text x="1136" y="570" font-size="14" fill="#5f6878" text-anchor="start" font-weight="400">Use one middle lug and the</text>
+<text x="1136" y="589" font-size="14" fill="#5f6878" text-anchor="start" font-weight="400">outer lug next to it that only</text>
+<text x="1136" y="608" font-size="14" fill="#5f6878" text-anchor="start" font-weight="400">connects while pressed –</text>
+<text x="1136" y="627" font-size="14" fill="#5f6878" text-anchor="start" font-weight="400">check with a multimeter.</text>
 <rect x="20" y="755" width="760" height="470" rx="16" fill="#fff" stroke="#d6dbe4" stroke-width="1.5"/>
 <circle cx="50" cy="787" r="16" fill="#2f6fd6"/>
 <text x="50" y="793" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">2</text>

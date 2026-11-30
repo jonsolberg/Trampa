@@ -27,7 +27,7 @@ The footswitch diodes go straight onto the switch lugs and the LED resistors ont
 | 1 | U.FL (IPEX) to SMA female bulkhead pigtail, 10–15 cm | The aluminium box blocks radio, so the antenna must sit outside. |
 | 1 | 2.4 GHz antenna with SMA male, short stub type | Same kind as on the ESPHome Bluetooth proxies. |
 | 1 | [Hammond 1590B](https://www.hammfg.com/part/1590B) (about 112 × 60 × 31 mm) | |
-| 2–4 | Momentary footswitch, normally open, soft-touch (12 mm hole) | Not latching! “Soft-touch” ones are quiet and short. |
+| 2–4 | Momentary footswitch, normally open, soft-touch (12 mm hole) | Not latching! “Soft-touch” ones are quiet and short. A momentary 3PDT guitar-pedal switch works too: use a middle lug and the outer lug that only connects to it while pressed. |
 | 1 | [Pololu S7V8F3](https://www.pololu.com/product/2122), 3.3 V step-up/step-down regulator, 1 A | Works from 2.7 to 11.8 V, so it runs on a 9 V battery and on a Li-ion cell all the way down. Very low idle current. |
 | 1 | [Pololu Mini Pushbutton Power Switch LV](https://www.pololu.com/product/2808) (#2808) | Switches the battery on and off. Works from 2.2 to 16 V and uses about 0.01 µA when off. |
 | 2 per switch | D1–D8: BAT85 Schottky diodes (DO-35) | Two per footswitch. BAT43 or BAT42 also work. Low forward voltage matters here. |
