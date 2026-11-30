@@ -190,6 +190,9 @@ parts in the box before you drill: the footswitch bodies take most of the depth 
 - If a footswitch lights up in the editor but doesn't switch the pedal on, check that the diode bands face the switch.
   If footswitch 1 still won't switch it on, solder the A wire straight onto its lug instead of through D2.
 
+**USB and battery:** don't plug in USB while the battery is in and the pedal is on – both would feed the 3.3 V
+line. Update over Wi-Fi instead; the USB port doesn't need to be reachable once the pedal is built.
+
 Then start it in config mode and step on each footswitch – it lights up in the editor, which tests the wiring.
 
 ## Using it

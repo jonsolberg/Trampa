@@ -115,7 +115,8 @@ If the ESP32 should ever hang, the power stays on until the battery is taken out
    beside the pedal. For the Li-ion version, add a slot for the USB-C charging port.
 4. Fit the parts. Space is tight with the 9 V battery: keep the ESP32 board flat (no pin headers), fix the
    power switch and the regulator with foam tape, and insulate everything from the box with tape.
-5. Measure the battery voltage with a multimeter and set **Battery calibration** in the editor
+5. Don't plug in USB while the battery is in and the pedal is on – both would feed the 3.3 V line.
+6. Measure the battery voltage with a multimeter and set **Battery calibration** in the editor
    (measured on the multimeter ÷ shown in the editor).
 
 ## Battery life
