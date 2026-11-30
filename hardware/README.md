@@ -18,11 +18,11 @@
 | 3 | 100 kΩ (R1, R4, R5) | |
 | 1 | 22 kΩ, 1 % (R6) | Battery divider. |
 | 1 | 1 kΩ (R3) | |
-| 1 | 220 Ω (R7) | Red LED. |
-| 2 | 47 Ω (R8, R9) | Green and blue LED. Change the three LED resistors to taste. |
 | 1 | C1: 100 nF ceramic | Across R6. |
 | 1 | C2: 100 µF, 6.3 V or more, electrolytic | From 3.3 V to GND right at the devkit, takes the Wi-Fi / Bluetooth current peaks. |
-| 1 | 5 mm RGB LED, common cathode, diffused, + 5 mm LED bezel | For a common-anode LED set `LED_COMMON_ANODE 1` in `config.h` and connect the common lead to 3.3 V. |
+| 1 | 5 mm RGB LED, common cathode, diffused, + 5 mm LED bezel | One LED with three colours inside (red, green, blue) and four legs. For a common-anode LED set `LED_COMMON_ANODE 1` in `config.h` and connect the common leg to 3.3 V. |
+| 1 | 220 Ω (R7) | Series resistor for the RGB LED’s **red** leg. |
+| 2 | 47 Ω (R8, R9) | Series resistors for the RGB LED’s **green** and **blue** legs. Change the three to balance the colours or the brightness. |
 | 1 | 9 V battery clip and a strap or velcro | 9 V version. |
 | – | Small perfboard, thin silicone wire, heat shrink, foam tape | |
 
