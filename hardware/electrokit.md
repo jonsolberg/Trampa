@@ -47,8 +47,8 @@ doesn't sell – get them from DigiKey, Mouser or AliExpress. With the Pololu sw
 ## About the footswitches
 
 The 3PDT switches at Electrokit are the kind used in guitar pedals: cheap and sturdy, but they click and take a lot
-of room under the lid. For quiet, short switches get **soft-touch SPST momentary** footswitches (12 mm hole), for
-example from [Musikding](https://www.musikding.de/) (about 3.50 € each).
+of room under the lid. For quiet, short switches get **soft-touch SPST momentary** footswitches (12 mm hole).
+Guitar-pedal parts shops sell them for a few euros each.
 
 | Build | Cost at Electrokit |
 |---|---|
