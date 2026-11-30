@@ -63,24 +63,74 @@ in the editor) and open **http://192.168.4.1** – many phones open it by themse
 The same editor is online at **https://jonsolberg.github.io/trampa/** – open it without a pedal to plan a
 set-up and export it to a file, then import it on the pedal.
 
-## Building the firmware
+## Installing the firmware
 
-1. Install the **Arduino IDE** and the **esp32** boards by Espressif (version 3.x) from the Boards
-   Manager.
-2. Install the libraries **NimBLE-Arduino** (by h2zero, version 2.x) and **ArduinoJson** (by Benoit
-   Blanchon, version 7.x) from the Library Manager.
-3. Open `firmware/trampa/trampa.ino`. Choose the board **ESP32 Dev Module** and
-   **Tools → Partition Scheme → Minimal SPIFFS (1.9MB APP with OTA)**.
-4. Connect the devkit with USB and upload. Do this before the board is built into the box.
+### The first time: over USB
 
-Later updates: **Sketch → Export Compiled Binary**, start the pedal in config mode and upload
-`trampa.ino.bin` under *Firmware update* in the editor. The pedal switches off when it is done; step on
-a footswitch to start the new version.
+Do this before the ESP32 goes into the box, with nothing else connected to it. You only do it once –
+later versions go over Wi-Fi.
+
+**You need:** the ESP32 devkit, a micro-USB cable that carries data (not a charge-only cable) and a
+computer. There are two ways; the first needs no Arduino IDE.
+
+#### Way 1: the ready-made firmware file (easiest)
+
+1. **Download** [`trampa-1.0.0-full.bin`](https://github.com/jonsolberg/trampa/raw/main/firmware/bin/trampa-1.0.0-full.bin).
+2. **Install Python** from [python.org](https://www.python.org/downloads/) if you don't have it (on Windows,
+   tick *Add python.exe to PATH* in the installer). Then open a terminal (Windows: *Terminal* or
+   *Command Prompt*) and install Espressif's flashing tool:
+   ```
+   py -m pip install esptool          (Windows)
+   python3 -m pip install esptool     (Mac / Linux)
+   ```
+3. **Connect the devkit with USB and find its port.**
+   - *Windows:* open *Device Manager → Ports (COM & LPT)*. The board shows up as
+     **Silicon Labs CP210x USB to UART Bridge (COM5)** – the number differs. If nothing appears, install
+     the *CP210x Universal Windows Driver* from Silicon Labs and plug the board in again.
+   - *Mac:* the port is `/dev/cu.usbserial-…` or `/dev/cu.SLAB_USBtoUART` (`ls /dev/cu.*` lists them).
+   - *Linux:* usually `/dev/ttyUSB0`.
+4. **Flash it.** In the terminal, go to the folder with the file and run (with your own port):
+   ```
+   py -m esptool --chip esp32 --port COM5 --baud 460800 write-flash 0x0 trampa-1.0.0-full.bin
+   ```
+   On Mac / Linux use `python3 -m esptool` and the port from step 3. It takes about 30 seconds and ends with
+   *Hash of data verified* and *Hard resetting*.
+5. **If it stops at `Connecting....`** and then fails: run the command again and, while it says
+   *Connecting*, hold the devkit's **BOOT** button (next to the USB port) until the writing starts.
+
+#### Way 2: the Arduino IDE (if you want to build or change the code)
+
+1. Install the **Arduino IDE** and, under *Tools → Board → Boards Manager*, the **esp32** boards by Espressif
+   (version 3.x).
+2. Under *Tools → Manage Libraries*, install **NimBLE-Arduino** (by h2zero, version 2.x) and **ArduinoJson**
+   (by Benoit Blanchon, version 7.x).
+3. Download this repository (*Code → Download ZIP*), unpack it and open `firmware/trampa/trampa.ino`.
+4. Choose **Tools → Board → esp32 → ESP32 Dev Module**, **Tools → Partition Scheme → Minimal SPIFFS (1.9MB APP
+   with OTA)** and, under *Tools → Port*, the CP210x port from step 3 above.
+5. Click **Upload** (the arrow). If it stops at *Connecting…*, hold **BOOT** as in step 5 above.
+
+#### Did it work?
+
+Unplug the USB cable and plug it in again. On a phone, open the Bluetooth settings: **Trampa Keys** shows up
+in the list (the pedal starts in keyboard mode the first time). It switches itself off again after five
+minutes without a connection. Now build it into the box.
+
+### Later updates: over Wi-Fi
+
+1. Download the newest `trampa-x.y.z-update.bin` from [`firmware/bin`](firmware/bin) (or, if you build
+   it yourself, use *Sketch → Export Compiled Binary* in the Arduino IDE and take `trampa.ino.bin`).
+2. Start the pedal in config mode (hold footswitches 1 + 2 while switching on, the LED turns cyan), join
+   the Wi-Fi **Trampa-xxxx** and open **http://192.168.4.1**.
+3. Under *Firmware update*, choose the file and press **Update firmware**. The pedal switches off when it is
+   done; step on a footswitch to start the new version. Your settings are kept.
+
+Use the **-update.bin** file for this, not the -full.bin file.
+
+### For developers
 
 If you change the editor (`editor/index.html`), run `python3 tools/build_editor.py` to pack it into
-`firmware/trampa/editor_html.h` and copy it to `docs/`.
-
-Pins, timing and the device name are in `firmware/trampa/config.h`.
+`firmware/trampa/editor_html.h` and copy it to `docs/`. Pins, timing and the device name are in
+`firmware/trampa/config.h`.
 
 ## Hardware
 
@@ -150,7 +200,7 @@ parts in the box before you drill: the footswitch bodies take most of the depth 
 
 #### Step by step
 
-1. **Flash the ESP32 first** (see [Building the firmware](#building-the-firmware)), while it is still loose on the desk.
+1. **Flash the ESP32 first** (see [Installing the firmware](#the-first-time-over-usb)), while it is still loose on the desk.
    After that, updates go over Wi-Fi.
 2. **Drill.** Tape on the template, centre-punch, drill pilot holes and open them with a step bit: 12 mm for the
    switches, 8 mm for the LED bezel, 6.5 mm for the SMA bulkhead. File the USB-C slot for the Li-ion version. Deburr.
