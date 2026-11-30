@@ -134,8 +134,8 @@ minutes without a connection. Now go on with the wiring.
 
 <img src="hardware/wiring.svg" alt="Wiring: 9 V battery through the AO3401A soft-latch switch and the S7V8F3 regulator to the ESP32's 3V3; four footswitches each with two BAT43 diodes to their GPIO and the GATE line; RGB LED on IO16–18; battery divider on IO34" width="900">
 
-**Can't read wiring diagrams?** The same connections in pictures – real-looking parts, and every wire ends in a label
-that says where it goes:
+**Prefer pictures?** Here is the same wiring drawn with the real parts. Every wire ends in a label that
+tells you where it goes, so you can simply follow along:
 
 <img src="hardware/wiring-pictorial.svg" alt="Pictorial wiring in four panels: the footswitches, LED and antenna socket inside the box, the power switch stripboard, the battery and regulator, and the ESP32 board with a label on every wire" width="900">
 

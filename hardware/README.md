@@ -59,7 +59,7 @@ Install the firmware while the ESP32 board is still loose on the desk, over USB 
 
 ![Wiring](wiring.svg)
 
-The same in pictures, with a label on every wire:
+Prefer pictures? Here is the same wiring drawn with the real parts – every wire ends in a label that tells you where it goes:
 
 ![Wiring in pictures](wiring-pictorial.svg)
 
