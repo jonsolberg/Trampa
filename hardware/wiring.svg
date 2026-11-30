@@ -101,8 +101,8 @@
 <text x="752" y="84" font-size="12" fill="#c53030" text-anchor="middle" font-weight="700">3.3 V</text>
 <line x1="760" y1="220" x2="772" y2="220" stroke="#1b2030" stroke-width="2"/>
 <text x="706" y="236" font-size="11" fill="#1b2030" text-anchor="middle" font-weight="700">C2 100 µF</text>
-<text x="706" y="251" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">3.3 V → GND,</text>
-<text x="706" y="265" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">at the ESP32 board</text>
+<text x="706" y="251" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">VOUT → GND,</text>
+<text x="706" y="265" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">at the regulator</text>
 <rect x="790" y="270" width="190" height="460" rx="8" fill="#20252f" stroke="#20252f" stroke-width="2"/>
 <text x="885.0" y="655" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">ESP32-WROOM-32U</text>
 <text x="885.0" y="675" font-size="12" fill="#aab3c2" text-anchor="middle" font-weight="400">38-pin ESP32 board, CP2102</text>

@@ -34,7 +34,7 @@ The footswitch diodes go straight onto the switch lugs and the LED resistors ont
 | 2 | 100 kΩ (R1, R2) | R1 from OFF to GND on the power switch, R2 in the battery divider. |
 | 1 | 22 kΩ, 1 % (R3) | Battery divider. |
 | 1 | C1: 100 nF ceramic | Across R3. |
-| 1 | C2: 100 µF, 6.3 V or more, electrolytic | From 3.3 V to GND right at the ESP32 board, takes the Wi-Fi / Bluetooth current peaks. |
+| 1 | C2: 100 µF, 6.3 V or more, electrolytic | Straight across the regulator's GND and VOUT pins (stripe, −, on GND). Takes the Wi-Fi / Bluetooth current peaks. |
 | 1 | 5 mm RGB LED, common cathode, diffused, + 5 mm LED bezel | One LED with three colours inside (red, green, blue) and four legs. For a common-anode LED set `LED_COMMON_ANODE 1` in `config.h` and connect the common leg to 3.3 V. |
 | 1 | 220 Ω (R4) | Series resistor for the RGB LED’s **red** leg. |
 | 2 | 47 Ω (R5, R6) | Series resistors for the RGB LED’s **green** and **blue** legs. Change the three to balance the colours or the brightness. |
@@ -69,7 +69,7 @@ Prefer pictures? Here is the same wiring drawn with the real parts – every wir
 
 | ESP32 | Goes to |
 |---|---|
-| 3V3 | S7V8F3 VOUT, C2 + |
+| 3V3 | S7V8F3 VOUT |
 | GND (both sides) | Common ground |
 | IO32 / IO33 / IO25 / IO26 | Footswitch 1 / 2 / 3 / 4 through D1 / D3 / D5 / D7 (anode on the ESP32 side) |
 | IO27 | OFF pin of the power switch (R1 100 k to GND) – power off |
