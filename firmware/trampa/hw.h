@@ -1,5 +1,5 @@
 /*
- * Trampa – status LED, battery measurement and soft-latch power switch.
+ * Trampa – status LED, battery measurement and power switch (Pololu #2808).
  * Copyright (C) 2026 Jon Solberg – GNU GPL v3 or later, see LICENSE.
  */
 #pragma once
@@ -111,9 +111,10 @@ void showBattery() {
 bool btnRaw(uint8_t i) { return digitalRead(BTN_PINS[i]) == LOW; }
 bool anyBtnRaw() { for (int i = 0; i < MAX_BUTTONS; i++) if (btnRaw(i)) return true; return false; }
 
-void powerHold() {
-  pinMode(PIN_HOLD, OUTPUT);
-  digitalWrite(PIN_HOLD, HIGH);
+// The power switch latches by itself; just keep its OFF line low.
+void powerInit() {
+  pinMode(PIN_OFF, OUTPUT);
+  digitalWrite(PIN_OFF, LOW);
 }
 
 // Turns the pedal fully off. If we are still alive afterwards we run from USB,
@@ -124,7 +125,9 @@ void powerOff() {
   uint32_t t = millis();
   while (anyBtnRaw() && millis() - t < 8000) delay(10);   // the press would switch us on again
   delay(50);
-  digitalWrite(PIN_HOLD, LOW);
+  digitalWrite(PIN_OFF, HIGH);    // pulse the power switch's OFF pin
+  delay(OFF_PULSE_MS);
+  digitalWrite(PIN_OFF, LOW);
   delay(800);
   // Still running: USB power.
   rtc_gpio_pullup_en((gpio_num_t)BTN_PINS[0]);

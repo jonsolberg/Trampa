@@ -19,16 +19,19 @@
 // Hardware settings. Change these if you wire the pedal differently.
 #pragma once
 
-#define FW_VERSION "1.0.0"
+#define FW_VERSION "1.1.0"
 #define DEVICE_NAME "Trampa"
 
 // Footswitches (momentary, to GND through a Schottky diode, see hardware/).
+// A second diode from each footswitch to the power switch's A pin turns it on.
 // GPIO 32/33/25/26 have internal pull-ups and are not boot strapping pins.
 static const uint8_t BTN_PINS[4] = {32, 33, 25, 26};
 #define MAX_BUTTONS 4
 
-// Keeps the P-MOSFET soft-latch switched on (HIGH = power on).
-#define PIN_HOLD 27
+// To the OFF pin of the Pololu Mini Pushbutton Power Switch LV (#2808).
+// A short HIGH pulse turns the power off. 100k pull-down on the line.
+#define PIN_OFF 27
+#define OFF_PULSE_MS 50
 
 // RGB status LED, one resistor per colour.
 #define PIN_LED_R 16

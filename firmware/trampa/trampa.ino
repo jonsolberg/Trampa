@@ -5,7 +5,7 @@
  *   MIDI mode:     Bluetooth LE MIDI (CC, notes, program changes)
  *   Config mode:   Wi-Fi access point with a web editor at http://192.168.4.1
  *
- * Power on by pressing any footswitch (about half a second). To choose a mode,
+ * Power on by pressing any footswitch. To choose a mode,
  * keep holding at power-on until the LED changes colour:
  *   footswitch 1 = keyboard (blue), 2 = MIDI (magenta), 1 + 2 = config (cyan).
  * A short press starts the mode you used last.
@@ -161,7 +161,7 @@ uint8_t chooseMode() {
 }
 
 void setup() {
-  powerHold();                       // first thing: keep the power switch on
+  powerInit();                       // keep the power switch's OFF line low
   setCpuFrequencyMhz(80);
   for (int i = 0; i < MAX_BUTTONS; i++) pinMode(BTN_PINS[i], INPUT_PULLUP);
   analogSetPinAttenuation(PIN_VBAT, ADC_11db);

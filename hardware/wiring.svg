@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 830" width="1180" height="830" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
 <rect width="1180" height="830" fill="#f7f8fb"/>
 <text x="30" y="40" font-size="22" fill="#1b2030" text-anchor="start" font-weight="700">Trampa – wiring</text>
-<text x="30" y="62" font-size="13" fill="#5f6878" text-anchor="start" font-weight="400">ESP32 board (ESP32-WROOM-32U, 38 pins) · soft-latch power switch · up to four footswitches · RGB LED · battery sense</text>
+<text x="30" y="62" font-size="13" fill="#5f6878" text-anchor="start" font-weight="400">ESP32 board (ESP32-WROOM-32U, 38 pins) · ready-made power switch · up to four footswitches · RGB LED · battery sense</text>
 <text x="30" y="102" font-size="12" fill="#5f6878" text-anchor="start" font-weight="700">POWER</text>
 <line x1="70" y1="150" x2="70" y2="170" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <line x1="52" y1="170" x2="88" y2="170" stroke="#1b2030" stroke-width="3" stroke-linecap="round"/>
@@ -24,108 +24,85 @@
 <text x="1082" y="656" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">B+/B− to the cell, OUT+</text>
 <text x="1082" y="672" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">where 9 V + is, OUT− GND.</text>
 <line x1="70" y1="150" x2="70" y2="120" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="70" y1="120" x2="240" y2="120" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<rect x="240" y="96" width="118" height="74" rx="8" fill="#fff" stroke="#1b2030" stroke-width="2"/>
-<text x="299.0" y="116" font-size="14" fill="#1b2030" text-anchor="middle" font-weight="700">Q1  AO3401A</text>
-<text x="299.0" y="133" font-size="12" fill="#5f6878" text-anchor="middle" font-weight="400">P-MOSFET</text>
-<text x="250" y="136" font-size="12" fill="#1b2030" text-anchor="start" font-weight="700">S</text>
-<text x="348" y="136" font-size="12" fill="#1b2030" text-anchor="end" font-weight="700">D</text>
-<text x="299" y="164" font-size="12" fill="#1b2030" text-anchor="middle" font-weight="700">G</text>
-<line x1="299" y1="170" x2="299" y2="236" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<circle cx="299" cy="206" r="4" fill="#1b2030"/>
-<line x1="215" y1="120" x2="215" y2="120" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<circle cx="215" cy="120" r="4" fill="#1b2030"/>
-<line x1="215" y1="120" x2="215" y2="140" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="215" y1="140" x2="215" y2="155" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<rect x="208" y="155" width="14" height="20" fill="#fff" stroke="#1b2030" stroke-width="2"/>
-<line x1="215" y1="175" x2="215" y2="190" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<text x="203" y="169.0" font-size="12" fill="#1b2030" text-anchor="end" font-weight="400">R1 100k</text>
-<line x1="215" y1="190" x2="215" y2="206" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="215" y1="206" x2="299" y2="206" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<rect x="250" y="236" width="98" height="74" rx="8" fill="#fff" stroke="#1b2030" stroke-width="2"/>
-<text x="299.0" y="256" font-size="14" fill="#1b2030" text-anchor="middle" font-weight="700">Q2  2N7000</text>
-<text x="299.0" y="273" font-size="12" fill="#5f6878" text-anchor="middle" font-weight="400">N-MOSFET</text>
-<text x="299" y="262" font-size="1" fill="#1b2030" text-anchor="start" font-weight="400"></text>
-<text x="262" y="300" font-size="12" fill="#1b2030" text-anchor="start" font-weight="700">G</text>
-<text x="299" y="252" font-size="1" fill="#1b2030" text-anchor="start" font-weight="400"></text>
-<text x="338" y="300" font-size="12" fill="#1b2030" text-anchor="end" font-weight="700">S</text>
-<text x="306" y="230" font-size="12" fill="#1b2030" text-anchor="start" font-weight="700">D</text>
-<line x1="348" y1="296" x2="372" y2="296" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="372" y1="296" x2="372" y2="306" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="362" y1="306" x2="382" y2="306" stroke="#1b2030" stroke-width="2.5" stroke-linecap="round"/>
-<line x1="366" y1="310" x2="378" y2="310" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="370" y1="314" x2="374" y2="314" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="250" y1="296" x2="200" y2="296" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<circle cx="214" cy="296" r="4" fill="#1b2030"/>
-<line x1="140" y1="296" x2="155" y2="296" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<rect x="155" y="289" width="30" height="14" fill="#fff" stroke="#1b2030" stroke-width="2"/>
-<line x1="185" y1="296" x2="200" y2="296" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<text x="170.0" y="284" font-size="12" fill="#1b2030" text-anchor="middle" font-weight="400">R3 1k</text>
-<rect x="90" y="285" width="46" height="22" rx="11" fill="#2f6fd6"/>
-<text x="113.0" y="301" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">IO27</text>
-<line x1="214" y1="296" x2="214" y2="314" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="214" y1="314" x2="214" y2="329" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<rect x="207" y="329" width="14" height="16" fill="#fff" stroke="#1b2030" stroke-width="2"/>
-<line x1="214" y1="345" x2="214" y2="360" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<text x="202" y="341.0" font-size="12" fill="#1b2030" text-anchor="end" font-weight="400">R4 100k</text>
-<line x1="214" y1="360" x2="214" y2="370" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="204" y1="370" x2="224" y2="370" stroke="#1b2030" stroke-width="2.5" stroke-linecap="round"/>
-<line x1="208" y1="374" x2="220" y2="374" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="212" y1="378" x2="216" y2="378" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="299" y1="206" x2="420" y2="206" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<rect x="420" y="195" width="46" height="22" rx="11" fill="#7a4fd0"/>
-<text x="443.0" y="211" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">GATE</text>
-<text x="30" y="392" font-size="11" fill="#5f6878" text-anchor="start" font-weight="400">Q2 holds Q1 on while IO27 is high. Any footswitch pulls GATE low → power on. When IO27 goes low, everything is off (&lt; 1 µA).</text>
-<line x1="358" y1="120" x2="520" y2="120" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<circle cx="470" cy="120" r="4" fill="#1b2030"/>
-<text x="430" y="112" font-size="12" fill="#7a4fd0" text-anchor="middle" font-weight="700">VSW</text>
-<line x1="470" y1="120" x2="470" y2="140" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="470" y1="140" x2="470" y2="155" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<rect x="463" y="155" width="14" height="20" fill="#fff" stroke="#1b2030" stroke-width="2"/>
-<line x1="470" y1="175" x2="470" y2="190" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<text x="482" y="169.0" font-size="12" fill="#1b2030" text-anchor="start" font-weight="400">R5 100k</text>
-<line x1="470" y1="190" x2="470" y2="214" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<circle cx="470" cy="214" r="4" fill="#1b2030"/>
-<line x1="470" y1="214" x2="500" y2="214" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<rect x="500" y="203" width="46" height="22" rx="11" fill="#2f6fd6"/>
-<text x="523.0" y="219" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">IO34</text>
-<line x1="470" y1="214" x2="470" y2="229" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<rect x="463" y="229" width="14" height="20" fill="#fff" stroke="#1b2030" stroke-width="2"/>
-<line x1="470" y1="249" x2="470" y2="264" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<text x="482" y="243.0" font-size="12" fill="#1b2030" text-anchor="start" font-weight="400">R6 22k</text>
-<line x1="470" y1="264" x2="470" y2="280" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="470" y1="280" x2="470" y2="290" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="460" y1="290" x2="480" y2="290" stroke="#1b2030" stroke-width="2.5" stroke-linecap="round"/>
-<line x1="464" y1="294" x2="476" y2="294" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="468" y1="298" x2="472" y2="298" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="470" y1="228" x2="440" y2="228" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="440" y1="222" x2="440" y2="222" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="430" y1="232" x2="450" y2="232" stroke="#1b2030" stroke-width="2.5"/><line x1="430" y1="239" x2="450" y2="239" stroke="#1b2030" stroke-width="2.5"/>
-<line x1="440" y1="214" x2="440" y2="232" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="440" y1="214" x2="470" y2="214" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="440" y1="239" x2="440" y2="280" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="440" y1="280" x2="470" y2="280" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<text x="426" y="238" font-size="11" fill="#1b2030" text-anchor="end" font-weight="400">C1 100n</text>
-<rect x="560" y="92" width="150" height="84" rx="8" fill="#fff" stroke="#1b2030" stroke-width="2"/>
-<text x="635.0" y="112" font-size="14" fill="#1b2030" text-anchor="middle" font-weight="700">Pololu S7V8F3</text>
-<text x="635.0" y="129" font-size="12" fill="#5f6878" text-anchor="middle" font-weight="400">buck-boost → 3.3 V</text>
-<text x="570" y="166" font-size="12" fill="#1b2030" text-anchor="start" font-weight="700">VIN</text>
-<text x="700" y="166" font-size="12" fill="#1b2030" text-anchor="end" font-weight="700">VOUT</text>
-<text x="635" y="166" font-size="12" fill="#1b2030" text-anchor="middle" font-weight="700">GND</text>
-<line x1="520" y1="120" x2="560" y2="120" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="635" y1="176" x2="635" y2="196" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="635" y1="196" x2="635" y2="206" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="625" y1="206" x2="645" y2="206" stroke="#1b2030" stroke-width="2.5" stroke-linecap="round"/>
-<line x1="629" y1="210" x2="641" y2="210" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="633" y1="214" x2="637" y2="214" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<line x1="710" y1="120" x2="760" y2="120" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<line x1="70" y1="120" x2="230" y2="120" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<rect x="230" y="66" width="170" height="122" rx="8" fill="#fff" stroke="#1b2030" stroke-width="2"/>
+<text x="315.0" y="86" font-size="14" fill="#1b2030" text-anchor="middle" font-weight="700">Power switch</text>
+<text x="315.0" y="103" font-size="12" fill="#5f6878" text-anchor="middle" font-weight="400">Pololu #2808, ready-made</text>
+<text x="240" y="124" font-size="12" fill="#1b2030" text-anchor="start" font-weight="700">VIN</text>
+<text x="390" y="124" font-size="12" fill="#1b2030" text-anchor="end" font-weight="700">VOUT</text>
+<text x="255" y="180" font-size="12" fill="#1b2030" text-anchor="middle" font-weight="700">A</text>
+<text x="315" y="180" font-size="12" fill="#1b2030" text-anchor="middle" font-weight="700">GND</text>
+<text x="370" y="180" font-size="12" fill="#1b2030" text-anchor="middle" font-weight="700">OFF</text>
+<line x1="255" y1="188" x2="255" y2="236" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<line x1="255" y1="236" x2="255" y2="250" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<rect x="241" y="251" width="22" height="22" rx="11" fill="#7a4fd0"/>
+<text x="252.0" y="267" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">A</text>
+<line x1="315" y1="188" x2="315" y2="206" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<line x1="315" y1="206" x2="315" y2="216" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<line x1="305" y1="216" x2="325" y2="216" stroke="#1b2030" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="309" y1="220" x2="321" y2="220" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<line x1="313" y1="224" x2="317" y2="224" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<line x1="370" y1="188" x2="370" y2="232" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<circle cx="370" cy="232" r="4" fill="#1b2030"/>
+<line x1="370" y1="232" x2="370" y2="247" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<rect x="363" y="247" width="14" height="16" fill="#fff" stroke="#1b2030" stroke-width="2"/>
+<line x1="370" y1="263" x2="370" y2="278" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<text x="358" y="259.0" font-size="12" fill="#1b2030" text-anchor="end" font-weight="400">R1 100k</text>
+<line x1="370" y1="278" x2="370" y2="288" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<line x1="360" y1="288" x2="380" y2="288" stroke="#1b2030" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="364" y1="292" x2="376" y2="292" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<line x1="368" y1="296" x2="372" y2="296" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<line x1="370" y1="232" x2="400" y2="232" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<rect x="400" y="221" width="46" height="22" rx="11" fill="#2f6fd6"/>
+<text x="423.0" y="237" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">IO27</text>
+<text x="30" y="392" font-size="11" fill="#5f6878" text-anchor="start" font-weight="400">Any footswitch pulls A low → power on, and it stays on. A short high pulse from IO27 on OFF → everything off (about 0.01 µA).</text>
+<line x1="400" y1="120" x2="600" y2="120" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<circle cx="510" cy="120" r="4" fill="#1b2030"/>
+<text x="455" y="112" font-size="12" fill="#7a4fd0" text-anchor="middle" font-weight="700">switched +</text>
+<line x1="510" y1="120" x2="510" y2="140" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<line x1="510" y1="140" x2="510" y2="155" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<rect x="503" y="155" width="14" height="20" fill="#fff" stroke="#1b2030" stroke-width="2"/>
+<line x1="510" y1="175" x2="510" y2="190" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<text x="522" y="169.0" font-size="12" fill="#1b2030" text-anchor="start" font-weight="400">R2 100k</text>
+<line x1="510" y1="190" x2="510" y2="214" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<circle cx="510" cy="214" r="4" fill="#1b2030"/>
+<line x1="510" y1="214" x2="540" y2="214" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<rect x="540" y="203" width="46" height="22" rx="11" fill="#2f6fd6"/>
+<text x="563.0" y="219" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">IO34</text>
+<line x1="510" y1="214" x2="510" y2="229" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<rect x="503" y="229" width="14" height="20" fill="#fff" stroke="#1b2030" stroke-width="2"/>
+<line x1="510" y1="249" x2="510" y2="264" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<text x="522" y="243.0" font-size="12" fill="#1b2030" text-anchor="start" font-weight="400">R3 22k</text>
+<line x1="510" y1="264" x2="510" y2="280" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<line x1="510" y1="280" x2="510" y2="290" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<line x1="500" y1="290" x2="520" y2="290" stroke="#1b2030" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="504" y1="294" x2="516" y2="294" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<line x1="508" y1="298" x2="512" y2="298" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<line x1="470" y1="232" x2="490" y2="232" stroke="#1b2030" stroke-width="2.5"/><line x1="470" y1="239" x2="490" y2="239" stroke="#1b2030" stroke-width="2.5"/>
+<line x1="480" y1="214" x2="480" y2="232" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<line x1="480" y1="214" x2="510" y2="214" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<line x1="480" y1="239" x2="480" y2="280" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<line x1="480" y1="280" x2="510" y2="280" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<text x="468" y="268" font-size="11" fill="#1b2030" text-anchor="end" font-weight="400">C1 100n</text>
+<rect x="600" y="92" width="140" height="84" rx="8" fill="#fff" stroke="#1b2030" stroke-width="2"/>
+<text x="670.0" y="112" font-size="14" fill="#1b2030" text-anchor="middle" font-weight="700">Pololu S7V8F3</text>
+<text x="670.0" y="129" font-size="12" fill="#5f6878" text-anchor="middle" font-weight="400">regulator → 3.3 V</text>
+<text x="610" y="166" font-size="12" fill="#1b2030" text-anchor="start" font-weight="700">VIN</text>
+<text x="730" y="166" font-size="12" fill="#1b2030" text-anchor="end" font-weight="700">VOUT</text>
+<text x="670" y="166" font-size="12" fill="#1b2030" text-anchor="middle" font-weight="700">GND</text>
+<line x1="670" y1="176" x2="670" y2="196" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<line x1="670" y1="196" x2="670" y2="206" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<line x1="660" y1="206" x2="680" y2="206" stroke="#1b2030" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="664" y1="210" x2="676" y2="210" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<line x1="668" y1="214" x2="672" y2="214" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
+<line x1="740" y1="120" x2="760" y2="120" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <line x1="760" y1="120" x2="760" y2="300" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <line x1="760" y1="300" x2="784" y2="300" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<text x="752" y="112" font-size="12" fill="#c53030" text-anchor="middle" font-weight="700">3.3 V</text>
-<line x1="760" y1="200" x2="772" y2="200" stroke="#1b2030" stroke-width="2"/>
-<text x="704" y="196" font-size="11" fill="#1b2030" text-anchor="middle" font-weight="700">C2 100 µF</text>
-<text x="704" y="211" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">3.3 V → GND,</text>
-<text x="704" y="225" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">at the ESP32 board</text>
+<text x="752" y="84" font-size="12" fill="#c53030" text-anchor="middle" font-weight="700">3.3 V</text>
+<line x1="760" y1="220" x2="772" y2="220" stroke="#1b2030" stroke-width="2"/>
+<text x="706" y="236" font-size="11" fill="#1b2030" text-anchor="middle" font-weight="700">C2 100 µF</text>
+<text x="706" y="251" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">3.3 V → GND,</text>
+<text x="706" y="265" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">at the ESP32 board</text>
 <rect x="790" y="270" width="190" height="460" rx="8" fill="#20252f" stroke="#20252f" stroke-width="2"/>
 <text x="885.0" y="655" font-size="15" fill="#fff" text-anchor="middle" font-weight="700">ESP32-WROOM-32U</text>
 <text x="885.0" y="675" font-size="12" fill="#aab3c2" text-anchor="middle" font-weight="400">38-pin ESP32 board, CP2102</text>
@@ -189,7 +166,7 @@
 <line x1="1000" y1="380" x2="1015" y2="380" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <rect x="1015" y="373" width="36" height="14" fill="#fff" stroke="#1b2030" stroke-width="2"/>
 <line x1="1051" y1="380" x2="1066" y2="380" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<text x="1033.0" y="368" font-size="12" fill="#1b2030" text-anchor="middle" font-weight="400">R9 47Ω</text>
+<text x="1033.0" y="368" font-size="12" fill="#1b2030" text-anchor="middle" font-weight="400">R6 47Ω</text>
 <line x1="1066" y1="380" x2="1096" y2="380" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <polyline points="1096,372 1096,388 1112,380 1096,372" stroke="#2f6fd6" stroke-width="2" fill="#2f6fd6" stroke-linejoin="round" stroke-linecap="round"/>
 <line x1="1113" y1="372" x2="1113" y2="388" stroke="#2f6fd6" stroke-width="2.5" stroke-linecap="round"/>
@@ -199,7 +176,7 @@
 <line x1="1000" y1="420" x2="1015" y2="420" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <rect x="1015" y="413" width="36" height="14" fill="#fff" stroke="#1b2030" stroke-width="2"/>
 <line x1="1051" y1="420" x2="1066" y2="420" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<text x="1033.0" y="408" font-size="12" fill="#1b2030" text-anchor="middle" font-weight="400">R8 47Ω</text>
+<text x="1033.0" y="408" font-size="12" fill="#1b2030" text-anchor="middle" font-weight="400">R5 47Ω</text>
 <line x1="1066" y1="420" x2="1096" y2="420" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <polyline points="1096,412 1096,428 1112,420 1096,412" stroke="#1f9d55" stroke-width="2" fill="#1f9d55" stroke-linejoin="round" stroke-linecap="round"/>
 <line x1="1113" y1="412" x2="1113" y2="428" stroke="#1f9d55" stroke-width="2.5" stroke-linecap="round"/>
@@ -209,7 +186,7 @@
 <line x1="1000" y1="460" x2="1015" y2="460" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <rect x="1015" y="453" width="36" height="14" fill="#fff" stroke="#1b2030" stroke-width="2"/>
 <line x1="1051" y1="460" x2="1066" y2="460" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<text x="1033.0" y="448" font-size="12" fill="#1b2030" text-anchor="middle" font-weight="400">R7 220Ω</text>
+<text x="1033.0" y="448" font-size="12" fill="#1b2030" text-anchor="middle" font-weight="400">R4 220Ω</text>
 <line x1="1066" y1="460" x2="1096" y2="460" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <polyline points="1096,452 1096,468 1112,460 1096,452" stroke="#c53030" stroke-width="2" fill="#c53030" stroke-linejoin="round" stroke-linecap="round"/>
 <line x1="1113" y1="452" x2="1113" y2="468" stroke="#c53030" stroke-width="2.5" stroke-linecap="round"/>
@@ -243,7 +220,7 @@
 <line x1="235" y1="500" x2="250" y2="500" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <polyline points="235,492 235,508 217,500 235,492" stroke="#1b2030" stroke-width="2" fill="#1b2030" stroke-linejoin="round" stroke-linecap="round"/>
 <line x1="216" y1="492" x2="216" y2="508" stroke="#1b2030" stroke-width="2.5" stroke-linecap="round"/>
-<text x="225" y="488" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">D1 BAT43</text>
+<text x="225" y="488" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">D1 BAT85</text>
 <line x1="250" y1="500" x2="290" y2="500" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <rect x="290" y="489" width="46" height="22" rx="11" fill="#2f6fd6"/>
 <text x="313.0" y="505" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">IO32</text>
@@ -253,10 +230,10 @@
 <line x1="365" y1="526" x2="380" y2="526" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <polyline points="365,518 365,534 347,526 365,518" stroke="#1b2030" stroke-width="2" fill="#1b2030" stroke-linejoin="round" stroke-linecap="round"/>
 <line x1="346" y1="518" x2="346" y2="534" stroke="#1b2030" stroke-width="2.5" stroke-linecap="round"/>
-<text x="355" y="514" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">D2 BAT43</text>
+<text x="355" y="514" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">D2 BAT85</text>
 <line x1="380" y1="526" x2="420" y2="526" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<rect x="420" y="515" width="46" height="22" rx="11" fill="#7a4fd0"/>
-<text x="443.0" y="531" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">GATE</text>
+<rect x="420" y="515" width="22" height="22" rx="11" fill="#7a4fd0"/>
+<text x="431.0" y="531" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">A</text>
 <line x1="60" y1="572" x2="60" y2="586" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <line x1="60" y1="586" x2="60" y2="596" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <line x1="50" y1="596" x2="70" y2="596" stroke="#1b2030" stroke-width="2.5" stroke-linecap="round"/>
@@ -276,7 +253,7 @@
 <line x1="235" y1="572" x2="250" y2="572" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <polyline points="235,564 235,580 217,572 235,564" stroke="#1b2030" stroke-width="2" fill="#1b2030" stroke-linejoin="round" stroke-linecap="round"/>
 <line x1="216" y1="564" x2="216" y2="580" stroke="#1b2030" stroke-width="2.5" stroke-linecap="round"/>
-<text x="225" y="560" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">D3 BAT43</text>
+<text x="225" y="560" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">D3 BAT85</text>
 <line x1="250" y1="572" x2="290" y2="572" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <rect x="290" y="561" width="46" height="22" rx="11" fill="#2f6fd6"/>
 <text x="313.0" y="577" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">IO33</text>
@@ -286,10 +263,10 @@
 <line x1="365" y1="598" x2="380" y2="598" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <polyline points="365,590 365,606 347,598 365,590" stroke="#1b2030" stroke-width="2" fill="#1b2030" stroke-linejoin="round" stroke-linecap="round"/>
 <line x1="346" y1="590" x2="346" y2="606" stroke="#1b2030" stroke-width="2.5" stroke-linecap="round"/>
-<text x="355" y="586" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">D4 BAT43</text>
+<text x="355" y="586" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">D4 BAT85</text>
 <line x1="380" y1="598" x2="420" y2="598" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<rect x="420" y="587" width="46" height="22" rx="11" fill="#7a4fd0"/>
-<text x="443.0" y="603" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">GATE</text>
+<rect x="420" y="587" width="22" height="22" rx="11" fill="#7a4fd0"/>
+<text x="431.0" y="603" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">A</text>
 <line x1="60" y1="644" x2="60" y2="658" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <line x1="60" y1="658" x2="60" y2="668" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <line x1="50" y1="668" x2="70" y2="668" stroke="#1b2030" stroke-width="2.5" stroke-linecap="round"/>
@@ -309,7 +286,7 @@
 <line x1="235" y1="644" x2="250" y2="644" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <polyline points="235,636 235,652 217,644 235,636" stroke="#1b2030" stroke-width="2" fill="#1b2030" stroke-linejoin="round" stroke-linecap="round"/>
 <line x1="216" y1="636" x2="216" y2="652" stroke="#1b2030" stroke-width="2.5" stroke-linecap="round"/>
-<text x="225" y="632" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">D5 BAT43</text>
+<text x="225" y="632" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">D5 BAT85</text>
 <line x1="250" y1="644" x2="290" y2="644" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <rect x="290" y="633" width="46" height="22" rx="11" fill="#2f6fd6"/>
 <text x="313.0" y="649" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">IO25</text>
@@ -319,10 +296,10 @@
 <line x1="365" y1="670" x2="380" y2="670" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <polyline points="365,662 365,678 347,670 365,662" stroke="#1b2030" stroke-width="2" fill="#1b2030" stroke-linejoin="round" stroke-linecap="round"/>
 <line x1="346" y1="662" x2="346" y2="678" stroke="#1b2030" stroke-width="2.5" stroke-linecap="round"/>
-<text x="355" y="658" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">D6 BAT43</text>
+<text x="355" y="658" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">D6 BAT85</text>
 <line x1="380" y1="670" x2="420" y2="670" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<rect x="420" y="659" width="46" height="22" rx="11" fill="#7a4fd0"/>
-<text x="443.0" y="675" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">GATE</text>
+<rect x="420" y="659" width="22" height="22" rx="11" fill="#7a4fd0"/>
+<text x="431.0" y="675" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">A</text>
 <line x1="60" y1="716" x2="60" y2="730" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <line x1="60" y1="730" x2="60" y2="740" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <line x1="50" y1="740" x2="70" y2="740" stroke="#1b2030" stroke-width="2.5" stroke-linecap="round"/>
@@ -342,7 +319,7 @@
 <line x1="235" y1="716" x2="250" y2="716" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <polyline points="235,708 235,724 217,716 235,708" stroke="#1b2030" stroke-width="2" fill="#1b2030" stroke-linejoin="round" stroke-linecap="round"/>
 <line x1="216" y1="708" x2="216" y2="724" stroke="#1b2030" stroke-width="2.5" stroke-linecap="round"/>
-<text x="225" y="704" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">D7 BAT43</text>
+<text x="225" y="704" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">D7 BAT85</text>
 <line x1="250" y1="716" x2="290" y2="716" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <rect x="290" y="705" width="46" height="22" rx="11" fill="#2f6fd6"/>
 <text x="313.0" y="721" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">IO26</text>
@@ -352,15 +329,15 @@
 <line x1="365" y1="742" x2="380" y2="742" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
 <polyline points="365,734 365,750 347,742 365,734" stroke="#1b2030" stroke-width="2" fill="#1b2030" stroke-linejoin="round" stroke-linecap="round"/>
 <line x1="346" y1="734" x2="346" y2="750" stroke="#1b2030" stroke-width="2.5" stroke-linecap="round"/>
-<text x="355" y="730" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">D8 BAT43</text>
+<text x="355" y="730" font-size="11" fill="#5f6878" text-anchor="middle" font-weight="400">D8 BAT85</text>
 <line x1="380" y1="742" x2="420" y2="742" stroke="#1b2030" stroke-width="2" stroke-linecap="round"/>
-<rect x="420" y="731" width="46" height="22" rx="11" fill="#7a4fd0"/>
-<text x="443.0" y="747" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">GATE</text>
+<rect x="420" y="731" width="22" height="22" rx="11" fill="#7a4fd0"/>
+<text x="431.0" y="747" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">A</text>
 <text x="470" y="500" font-size="12" fill="#1b2030" text-anchor="start" font-weight="400">Pressed: the switch pulls</text>
 <text x="470" y="516" font-size="12" fill="#1b2030" text-anchor="start" font-weight="400">IO low (read as a press) and</text>
-<text x="470" y="532" font-size="12" fill="#1b2030" text-anchor="start" font-weight="400">GATE low (switches power on).</text>
+<text x="470" y="532" font-size="12" fill="#1b2030" text-anchor="start" font-weight="400">A low (switches the power on).</text>
 <text x="470" y="560" font-size="12" fill="#1b2030" text-anchor="start" font-weight="400">Released: both diodes block,</text>
-<text x="470" y="576" font-size="12" fill="#1b2030" text-anchor="start" font-weight="400">so the latch can turn off.</text>
+<text x="470" y="576" font-size="12" fill="#1b2030" text-anchor="start" font-weight="400">so the lines stay apart.</text>
 <text x="470" y="604" font-size="12" fill="#5f6878" text-anchor="start" font-weight="400">The ESP32 uses its internal</text>
 <text x="470" y="620" font-size="12" fill="#5f6878" text-anchor="start" font-weight="400">pull-ups on IO32/33/25/26.</text>
 <text x="470" y="648" font-size="12" fill="#5f6878" text-anchor="start" font-weight="400">Fewer switches: leave the</text>

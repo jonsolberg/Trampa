@@ -2,14 +2,13 @@
 
 Everything for Trampa except the ESP32 board can be bought from [Electrokit](https://www.electrokit.com/) in Malmö.
 Prices are in SEK including 25 % VAT, checked 30 November 2026. Shipping is from 35 SEK.
-Small parts (resistors, diodes, transistors) are sold in tens; the price shown is for what you have to buy.
+Small parts (resistors, diodes) are sold in tens; the price shown is for what you have to buy.
 
 ## Basic build: 2 footswitches, 9 V battery
 
 | Qty | Part | Electrokit | Price |
 |---|---|---|---|
 | 1 | Hammond 1590B aluminium box | [41003991](https://www.electrokit.com/aluminiumlada-gjuten-1590b-112x60x31mm) | 149 |
-| 1 | Stripboard made for the 1590B (Electrokit ProtoPCB EKB21) | [41016706](https://www.electrokit.com/electrokit?page=2) | 42 |
 | 1 | Regulator Pololu S7V8F3, 3.3 V step-up/step-down | [41017867](https://www.electrokit.com/switchregulator-2.7-11.8v-/-3.3v-1a) | 120 |
 | 1 | Power switch: Pololu Mini Pushbutton Power Switch LV (#2808) | [41017857](https://electrokit.com/en/elektronisk-strombrytare-2.2v-20v-6a) | 69 |
 | 1 | Antenna cable U.FL to SMA female | [41013985](https://www.electrokit.com/adapterkabel-sma-u.fl-150mm) | 69 |
@@ -25,10 +24,7 @@ Small parts (resistors, diodes, transistors) are sold in tens; the price shown i
 | 1 | Capacitor 100 nF ceramic | [41015538](https://www.electrokit.com/kondensatorer) | 2.90 |
 | 1 | Capacitor 100 µF 16 V electrolytic | [40520017](https://www.electrokit.com/el.lyt-100uf-16v-85c-5x11mm) | 0.60 |
 | 1 | 9 V battery clip, robust | [41015699](https://www.electrokit.com/batterikontakt-9v-rigid-150mm) | 7.50 |
-| | **Total** | | **646 SEK** |
-
-The Pololu power switch replaces the self-built power switch board (Q1, Q2, R1, R3, R4). Its wiring is being added to
-the guide; until then, see the self-built option below.
+| | **Total** | | **604 SEK** |
 
 Plus the ESP32 board (ESP32-WROOM-32U, 38 pins), which Electrokit doesn't stock, a 9 V battery, wire and heat shrink.
 
@@ -39,10 +35,6 @@ Plus the ESP32 board (ESP32-WROOM-32U, 38 pins), which Electrokit doesn't stock,
 | 4 footswitches instead of 2 (2 more 3PDT) | 41017751 | +78 |
 | Li-ion instead of 9 V: USB-C charger TP4056 with protection | [41037030](https://www.electrokit.com/usb-c-laddmodul-extra-skydd-li-ion/lipo-1a) | +85 |
 | … and a LiPo cell 3.7 V 2000 mAh (drop the 9 V clip) | [41017312](https://www.electrokit.com/batteri-lipo-3.7v-2000mah) | +169 − 7.50 |
-| Self-built power switch board instead of the Pololu switch: 2N7000 (10 pcs) + 1 kΩ (10 pcs), and no Pololu switch | [40327000](https://www.electrokit.com/en/2n7000-to-92-n-ch-60v-200ma), [40811310](https://www.electrokit.com/0.6w-metallfilm-1) | +23.50 − 69 |
-
-The self-built board also needs an **AO3401A** P-channel MOSFET (SOT-23) and a SOT-23 adapter, which Electrokit
-doesn't sell – get them from DigiKey, Mouser or AliExpress. With the Pololu switch you can order everything from one shop.
 
 ## About the footswitches
 
@@ -52,8 +44,8 @@ Guitar-pedal parts shops sell them for a few euros each.
 
 | Build | Cost at Electrokit |
 |---|---|
-| 2 footswitches, 9 V | about 646 SEK |
-| 4 footswitches, 9 V | about 725 SEK |
-| 4 footswitches, Li-ion with USB-C charging | about 970 SEK |
+| 2 footswitches, 9 V | about 604 SEK |
+| 4 footswitches, 9 V | about 682 SEK |
+| 4 footswitches, Li-ion with USB-C charging | about 930 SEK |
 
 Without the ESP32 board and shipping.

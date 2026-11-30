@@ -16,8 +16,8 @@ and a long press, and you set them all up in a web editor that the pedal serves 
   change, program up / down. Shows up as *Trampa MIDI*.
 - **Config mode** – the pedal starts its own Wi-Fi and serves the editor at http://192.168.4.1. Works in
   any browser (Firefox too), on a phone or a computer. Firmware updates go the same way.
-- **Soft-latch power** – no power switch: step on any footswitch to switch on, and it switches itself fully
-  off after a time you choose. Battery level on the LED and over Bluetooth (phones show it next to the
+- **No on/off switch** – step on any footswitch to switch on, and it switches itself fully off after a time
+  you choose. Battery level on the LED and over Bluetooth (phones show it next to the
   keyboard).
 - **9 V battery** or a **Li-ion cell with USB-C charging**.
 
@@ -33,19 +33,20 @@ power switch and battery life is in [hardware/README.md](hardware/README.md).
 
 ### 1. What you build
 
-The power runs through a chain of four parts. Only one of them is something you build yourself:
+Everything is ready-made – you solder wires and a few small parts, but there is no circuit board to make.
+The power runs through a chain of four parts:
 
-**9 V battery → power switch board → regulator → ESP32 board**
+**9 V battery → power switch → regulator → ESP32 board**
 
 | Part | What you do |
 |---|---|
-| 9 V battery (or Li-ion cell with charger) | Nothing to build – solder the clip: red to BAT+, black to GND on the power switch board |
-| **Power switch board** | **You build it** on a small piece of stripboard: Q1, Q2, R1, R3–R6 and C1. It switches everything on when you step on a footswitch, and fully off again |
-| Regulator (Pololu S7V8F3) | Ready-made – solder three wires: VIN from VSW on the power switch board, GND, VOUT to 3V3 on the ESP32 board |
-| ESP32 board | Ready-made – flash the firmware, then wire the footswitches, LED and power to it |
+| 9 V battery (or Li-ion cell with charger) | Solder the clip: red to VIN, black to GND on the power switch |
+| Power switch ([Pololu Mini Pushbutton Power Switch LV](https://www.pololu.com/product/2808)) | Ready-made. It switches everything on when you step on a footswitch, and the firmware switches it fully off again. Add a 100 kΩ resistor from OFF to GND and the battery divider (two resistors and a capacitor) at its pins |
+| Regulator ([Pololu S7V8F3](https://www.pololu.com/product/2122)) | Ready-made – three wires: VIN from VOUT on the power switch, GND, VOUT to 3V3 on the ESP32 board |
+| ESP32 board | Ready-made – install the firmware, then wire the footswitches, LED and power to it |
 
 The footswitches each get two small diodes soldered straight onto their lugs, and the LED gets its three
-resistors soldered onto its legs – no extra board for those.
+resistors soldered onto its legs.
 
 #### Parts list
 
@@ -57,27 +58,25 @@ resistors soldered onto its legs – no extra board for those.
 | 1 | [Hammond 1590B](https://www.hammfg.com/part/1590B) (about 112 × 60 × 31 mm) | |
 | 2–4 | Momentary footswitch, normally open, soft-touch (12 mm hole) | Not latching! “Soft-touch” ones are quiet and short. |
 | 1 | [Pololu S7V8F3](https://www.pololu.com/product/2122), 3.3 V step-up/step-down regulator, 1 A | Works from 2.7 to 11.8 V, so it runs on a 9 V battery and on a Li-ion cell all the way down. Very low idle current. |
-| 1 | Q1: AO3401A P-channel MOSFET, SOT-23 | Logic level, Vgs max ±12 V (fine at 9 V). Solder it to a small SOT-23 adapter board. |
-| 1 | Q2: 2N7000 N-channel MOSFET, TO-92 | A BS170 works too. |
-| 2 per switch | D1–D8: BAT43 Schottky diodes (DO-35) | Two per footswitch. BAT85 or BAT42 also work. Low forward voltage matters here. |
-| 3 | 100 kΩ (R1, R4, R5) | |
-| 1 | 22 kΩ, 1 % (R6) | Battery divider. |
-| 1 | 1 kΩ (R3) | |
-| 1 | C1: 100 nF ceramic | Across R6. |
+| 1 | [Pololu Mini Pushbutton Power Switch LV](https://www.pololu.com/product/2808) (#2808) | Switches the battery on and off. Works from 2.2 to 16 V and uses about 0.01 µA when off. |
+| 2 per switch | D1–D8: BAT85 Schottky diodes (DO-35) | Two per footswitch. BAT43 or BAT42 also work. Low forward voltage matters here. |
+| 2 | 100 kΩ (R1, R2) | R1 from OFF to GND on the power switch, R2 in the battery divider. |
+| 1 | 22 kΩ, 1 % (R3) | Battery divider. |
+| 1 | C1: 100 nF ceramic | Across R3. |
 | 1 | C2: 100 µF, 6.3 V or more, electrolytic | From 3.3 V to GND right at the ESP32 board, takes the Wi-Fi / Bluetooth current peaks. |
 | 1 | 5 mm RGB LED, common cathode, diffused, + 5 mm LED bezel | One LED with three colours inside (red, green, blue) and four legs. For a common-anode LED set `LED_COMMON_ANODE 1` in `config.h` and connect the common leg to 3.3 V. |
-| 1 | 220 Ω (R7) | Series resistor for the RGB LED’s **red** leg. |
-| 2 | 47 Ω (R8, R9) | Series resistors for the RGB LED’s **green** and **blue** legs. Change the three to balance the colours or the brightness. |
+| 1 | 220 Ω (R4) | Series resistor for the RGB LED’s **red** leg. |
+| 2 | 47 Ω (R5, R6) | Series resistors for the RGB LED’s **green** and **blue** legs. Change the three to balance the colours or the brightness. |
 | 1 | 9 V battery clip and a strap or velcro | 9 V version. |
-| – | Small perfboard, thin silicone wire, heat shrink, foam tape | |
+| – | Thin silicone wire, heat shrink, foam tape | |
 
-Buying in Sweden? There is a ready [Electrokit shopping list with prices](hardware/electrokit.md) (about 646 SEK without the ESP32 board).
+Buying in Sweden? There is a ready [Electrokit shopping list with prices](hardware/electrokit.md) (about 604 SEK without the ESP32 board).
 
 **Li-ion version instead of 9 V:**
 
 | Qty | Part | Notes |
 |---|---|---|
-| 1 | TP4056 USB-C charger module **with protection** (DW01 + MOSFETs, pins B+ B− OUT+ OUT−) | OUT+ goes where the 9 V + would go, OUT− to GND. Charges while you play. |
+| 1 | TP4056 USB-C charger module **with protection** (DW01 + MOSFETs, pins B+ B− OUT+ OUT−) | OUT+ to VIN on the power switch, OUT− to GND. Charges while you play. |
 | 1 | 1S LiPo / Li-ion cell, 1000–2000 mAh | A flat pouch cell (for example 103450, about 34 × 50 × 10 mm) fits the 1590B much better than an 18650. |
 
 ### 2. Install the firmware
@@ -90,7 +89,7 @@ computer. There are two ways; the first needs no [Arduino IDE](https://www.ardui
 
 #### Way 1: the ready-made firmware file (easiest)
 
-1. **Download** [`trampa-1.0.0-full.bin`](https://github.com/jonsolberg/trampa/raw/main/firmware/bin/trampa-1.0.0-full.bin).
+1. **Download** [`trampa-1.1.0-full.bin`](https://github.com/jonsolberg/trampa/raw/main/firmware/bin/trampa-1.1.0-full.bin).
 2. **Install Python** from [python.org](https://www.python.org/downloads/) if you don't have it (on Windows,
    tick *Add python.exe to PATH* in the installer). Then open a terminal (Windows: *Terminal* or
    *Command Prompt*) and install Espressif's flashing tool, [esptool](https://github.com/espressif/esptool):
@@ -108,7 +107,7 @@ computer. There are two ways; the first needs no [Arduino IDE](https://www.ardui
    - *Linux:* usually `/dev/ttyUSB0`.
 4. **Flash it.** In the terminal, go to the folder with the file and run (with your own port):
    ```
-   py -m esptool --chip esp32 --port COM5 --baud 460800 write-flash 0x0 trampa-1.0.0-full.bin
+   py -m esptool --chip esp32 --port COM5 --baud 460800 write-flash 0x0 trampa-1.1.0-full.bin
    ```
    On Mac / Linux use `python3 -m esptool` and the port from step 3. It takes about 30 seconds and ends with
    *Hash of data verified* and *Hard resetting*.
@@ -134,24 +133,24 @@ minutes without a connection. Now go on with the wiring.
 
 ### 3. Wiring
 
-<img src="hardware/wiring.svg" alt="Wiring: 9 V battery through the AO3401A soft-latch switch and the S7V8F3 regulator to the ESP32's 3V3; four footswitches each with two BAT43 diodes to their GPIO and the GATE line; RGB LED on IO16–18; battery divider on IO34" width="900">
+<img src="hardware/wiring.svg" alt="Wiring: 9 V battery through the Pololu power switch and the S7V8F3 regulator to the ESP32's 3V3; four footswitches each with two BAT85 diodes to their GPIO and the power switch's A pin; OFF pin on IO27; RGB LED on IO16–18; battery divider on IO34" width="900">
 
 **Prefer pictures?** Here is the same wiring drawn with the real parts. Every wire ends in a label that
 tells you where it goes, so you can simply follow along:
 
-<img src="hardware/wiring-pictorial.svg" alt="Pictorial wiring in four panels: the footswitches, LED and antenna socket inside the box, the power switch stripboard, the battery and regulator, and the ESP32 board with a label on every wire" width="900">
+<img src="hardware/wiring-pictorial.svg" alt="Pictorial wiring in four panels: the footswitches, LED and antenna socket inside the box, the power switch, the battery and regulator, and the ESP32 board with a label on every wire" width="900">
 
-Stepping on any footswitch pulls the GATE line low and switches the pedal on; the firmware then holds it on through
-IO27 and Q2, and switches it fully off by letting go of IO27.
+Stepping on any footswitch pulls the power switch's A pin low and switches the pedal on, and the power switch
+stays on by itself. To switch off, the firmware sends a short pulse from IO27 to the power switch's OFF pin.
 
 #### Which ESP32 pin does what
 
 | ESP32 pin | Connected to |
 |---|---|
-| IO32, IO33, IO25, IO26 | Footswitches 1–4, each through its own BAT43 diode (band towards the switch) |
-| IO27 | Power hold: R3 to the gate of Q2 |
-| IO34 | Battery voltage from the R5 / R6 divider |
-| IO16, IO17, IO18 | RGB LED red / green / blue through R7 / R8 / R9 |
+| IO32, IO33, IO25, IO26 | Footswitches 1–4, each through its own BAT85 diode (band towards the switch) |
+| IO27 | OFF pin of the power switch (R1 100 kΩ to GND) |
+| IO34 | Battery voltage from the R2 / R3 divider |
+| IO16, IO17, IO18 | RGB LED red / green / blue through R4 / R5 / R6 |
 | 3V3, GND | Regulator output, common ground |
 
 ### 4. Drilling
@@ -167,23 +166,29 @@ parts in the box before you drill: the footswitch bodies take most of the depth 
 2. **Drill.** Tape on the template, centre-punch, drill pilot holes and open them with a step bit: 12 mm for the
    switches, 8 mm for the LED bezel, 6.5 mm for the SMA bulkhead. File the USB-C slot for the Li-ion version. Deburr.
 3. **Mount** the footswitches, the LED bezel and the SMA bulkhead.
-4. **Power switch board.** On a small piece of stripboard: Q1 on its SOT-23 adapter, Q2, R1, R3, R4 and R5, R6, C1 –
-   laid out as in panel 2 of the picture diagram.
-5. **Footswitches.** One lug of every switch to GND. On the other lug, two BAT43 diodes with their bands at the switch:
-   one to the switch's GPIO, one to GATE.
-6. **Regulator.** VSW to the S7V8F3's VIN, VOUT to the ESP32 board's 3V3, GND to ground. C2 across 3V3 and GND at the ESP32 board.
-7. **LED.** Common leg to GND; red through 220 Ω to IO16, green through 47 Ω to IO17, blue through 47 Ω to IO18.
-8. **Battery.** 9 V clip red to Q1's source, black to GND. Li-ion: the cell to the charger's B+/B−, OUT+ to Q1's
-   source, OUT− to GND.
-9. **Antenna.** Press the U.FL plug straight onto the module and route the pigtail away from the regulator.
-10. **Insulate and fix** with tape under the ESP32 board and on the back of the switches, foam tape for the boards and battery.
+4. **Power switch.** Solder R1 (100 kΩ) between the OFF and GND pins of the Pololu power switch. Leave B, ON and
+   CTRL unconnected.
+5. **Footswitches.** One lug of every switch to GND. On the other lug, two BAT85 diodes with their bands at the switch:
+   one to the switch's GPIO, one to the power switch's A pin.
+6. **Regulator.** The power switch's VOUT to the S7V8F3's VIN, the S7V8F3's VOUT to the ESP32 board's 3V3, GND to
+   ground. C2 across 3V3 and GND at the ESP32 board.
+7. **Battery divider and OFF line.** At the power switch: R2 (100 kΩ) from VOUT to a wire that goes to IO34, and R3
+   (22 kΩ) and C1 (100 nF) from that point to GND. Cover them with heat shrink. A wire from IO27 to OFF.
+8. **LED.** Common leg to GND; red through 220 Ω to IO16, green through 47 Ω to IO17, blue through 47 Ω to IO18.
+9. **Battery.** 9 V clip red to the power switch's VIN, black to its GND. Li-ion: the cell to the charger's B+/B−,
+   OUT+ to VIN, OUT− to GND.
+10. **Antenna.** Press the U.FL plug straight onto the module and route the pigtail away from the regulator.
+11. **Insulate and fix** with tape under the ESP32 board and on the back of the switches, foam tape for the power
+    switch, the regulator and the battery.
 
 ### 6. Before you power it up
 
 - Check with a multimeter that there is no short between the battery + and GND, or between 3V3 and GND.
-- Battery in, nothing pressed: VSW (after Q1) should be 0 V.
-- Hold a footswitch for a second: 3V3 comes up and stays when you let go. Hold footswitches 1 + 2 for three seconds:
+- Battery in, nothing pressed: VOUT on the power switch should be 0 V and its red LED off.
+- Step on a footswitch: the power switch's red LED and 3V3 come on and stay on when you let go. Hold footswitches 1 + 2 for three seconds:
   the LED fades red and everything switches off.
+- If a footswitch lights up in the editor but doesn't switch the pedal on, check that the diode bands face the switch.
+  If footswitch 1 still won't switch it on, solder the A wire straight onto its lug instead of through D2.
 
 Then start it in config mode and step on each footswitch – it lights up in the editor, which tests the wiring.
 
@@ -191,7 +196,7 @@ Then start it in config mode and step on each footswitch – it lights up in the
 
 | To | Do this | LED |
 |---|---|---|
-| Switch on | Step on any footswitch for about half a second | White, then the mode’s colour and the battery level |
+| Switch on | Step on any footswitch | White, then the mode’s colour and the battery level |
 | Keyboard mode | Hold footswitch **1** while switching on, until the LED changes | Blue |
 | MIDI mode | Hold footswitch **2** while switching on | Magenta |
 | Config mode | Hold footswitches **1 + 2** while switching on | Cyan, breathing |
