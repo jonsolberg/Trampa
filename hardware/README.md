@@ -13,9 +13,9 @@ The same in pictures, with a label on every wire:
 | 1 | ESP32 board: ESP32-WROOM-32U devkit, 38 pins, CP2102, micro-USB | The **U** module has no antenna of its own – it needs the pigtail and antenna below. Get one without soldered pin headers if you can, it saves height. |
 | 1 | U.FL (IPEX) to SMA female bulkhead pigtail, 10–15 cm | The aluminium box blocks radio, so the antenna must sit outside. |
 | 1 | 2.4 GHz antenna with SMA male, short stub type | Same kind as on the ESPHome Bluetooth proxies. |
-| 1 | Hammond 1590B (about 112 × 60 × 31 mm) | |
+| 1 | [Hammond 1590B](https://www.hammfg.com/part/1590B) (about 112 × 60 × 31 mm) | |
 | 2–4 | Momentary footswitch, normally open, soft-touch (12 mm hole) | Not latching! “Soft-touch” ones are quiet and short. |
-| 1 | Pololu S7V8F3, 3.3 V step-up/step-down regulator, 1 A | Works from 2.7 to 11.8 V, so it runs on a 9 V battery and on a Li-ion cell all the way down. Very low idle current. |
+| 1 | [Pololu S7V8F3](https://www.pololu.com/product/2122), 3.3 V step-up/step-down regulator, 1 A | Works from 2.7 to 11.8 V, so it runs on a 9 V battery and on a Li-ion cell all the way down. Very low idle current. |
 | 1 | Q1: AO3401A P-channel MOSFET, SOT-23 | Logic level, Vgs max ±12 V (fine at 9 V). Solder it to a small SOT-23 adapter board. |
 | 1 | Q2: 2N7000 N-channel MOSFET, TO-92 | A BS170 works too. |
 | 2 per switch | D1–D8: BAT43 Schottky diodes (DO-35) | Two per footswitch. BAT85 or BAT42 also work. Low forward voltage matters here. |

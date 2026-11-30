@@ -71,14 +71,14 @@ Do this before the ESP32 goes into the box, with nothing else connected to it. Y
 later versions go over Wi-Fi.
 
 **You need:** the ESP32 board, a micro-USB cable that carries data (not a charge-only cable) and a
-computer. There are two ways; the first needs no Arduino IDE.
+computer. There are two ways; the first needs no [Arduino IDE](https://www.arduino.cc/en/software).
 
 #### Way 1: the ready-made firmware file (easiest)
 
 1. **Download** [`trampa-1.0.0-full.bin`](https://github.com/jonsolberg/trampa/raw/main/firmware/bin/trampa-1.0.0-full.bin).
 2. **Install Python** from [python.org](https://www.python.org/downloads/) if you don't have it (on Windows,
    tick *Add python.exe to PATH* in the installer). Then open a terminal (Windows: *Terminal* or
-   *Command Prompt*) and install Espressif's flashing tool:
+   *Command Prompt*) and install Espressif's flashing tool, [esptool](https://github.com/espressif/esptool):
    ```
    py -m pip install esptool          (Windows)
    python3 -m pip install esptool     (Mac / Linux)
@@ -102,11 +102,11 @@ computer. There are two ways; the first needs no Arduino IDE.
 
 #### Way 2: the Arduino IDE (if you want to build or change the code)
 
-1. Install the **Arduino IDE** and, under *Tools → Board → Boards Manager*, the **esp32** boards by Espressif
+1. Install the **[Arduino IDE](https://www.arduino.cc/en/software)** and, under *Tools → Board → Boards Manager*, the **[esp32](https://github.com/espressif/arduino-esp32)** boards by Espressif
    (version 3.x).
-2. Under *Tools → Manage Libraries*, install **NimBLE-Arduino** (by h2zero, version 2.x) and **ArduinoJson**
+2. Under *Tools → Manage Libraries*, install **[NimBLE-Arduino](https://github.com/h2zero/NimBLE-Arduino)** (by h2zero, version 2.x) and **[ArduinoJson](https://arduinojson.org)**
    (by Benoit Blanchon, version 7.x).
-3. Download this repository (*Code → Download ZIP*), unpack it and open `firmware/trampa/trampa.ino`.
+3. Download this repository (*Code → Download ZIP* at the top of this page), unpack it and open `firmware/trampa/trampa.ino`.
 4. Choose **Tools → Board → esp32 → ESP32 Dev Module**, **Tools → Partition Scheme → Minimal SPIFFS (1.9MB APP
    with OTA)** and, under *Tools → Port*, the CP210x port from step 3 above.
 5. Click **Upload** (the arrow). If it stops at *Connecting…*, hold **BOOT** as in step 5 above.
@@ -157,9 +157,9 @@ power switch and battery life is in [hardware/README.md](hardware/README.md).
 | 1 | ESP32 board: ESP32-WROOM-32U devkit, 38 pins, CP2102, micro-USB | The **U** module has no antenna of its own – it needs the pigtail and antenna below. Get one without soldered pin headers if you can, it saves height. |
 | 1 | U.FL (IPEX) to SMA female bulkhead pigtail, 10–15 cm | The aluminium box blocks radio, so the antenna must sit outside. |
 | 1 | 2.4 GHz antenna with SMA male, short stub type | Same kind as on the ESPHome Bluetooth proxies. |
-| 1 | Hammond 1590B (about 112 × 60 × 31 mm) | |
+| 1 | [Hammond 1590B](https://www.hammfg.com/part/1590B) (about 112 × 60 × 31 mm) | |
 | 2–4 | Momentary footswitch, normally open, soft-touch (12 mm hole) | Not latching! “Soft-touch” ones are quiet and short. |
-| 1 | Pololu S7V8F3, 3.3 V step-up/step-down regulator, 1 A | Works from 2.7 to 11.8 V, so it runs on a 9 V battery and on a Li-ion cell all the way down. Very low idle current. |
+| 1 | [Pololu S7V8F3](https://www.pololu.com/product/2122), 3.3 V step-up/step-down regulator, 1 A | Works from 2.7 to 11.8 V, so it runs on a 9 V battery and on a Li-ion cell all the way down. Very low idle current. |
 | 1 | Q1: AO3401A P-channel MOSFET, SOT-23 | Logic level, Vgs max ±12 V (fine at 9 V). Solder it to a small SOT-23 adapter board. |
 | 1 | Q2: 2N7000 N-channel MOSFET, TO-92 | A BS170 works too. |
 | 2 per switch | D1–D8: BAT43 Schottky diodes (DO-35) | Two per footswitch. BAT85 or BAT42 also work. Low forward voltage matters here. |
