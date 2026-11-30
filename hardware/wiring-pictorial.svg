@@ -7,7 +7,7 @@
 <text x="345" y="127" font-size="26" fill="#1b2030" text-anchor="middle" font-weight="700">→</text>
 <rect x="370" y="92" width="290" height="54" rx="12" fill="#2f855a"/>
 <text x="515" y="116" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">Power switch</text>
-<text x="515" y="136" font-size="13" fill="#e6ebf3" text-anchor="middle" font-weight="600">ready-made (panel 2)</text>
+<text x="515" y="136" font-size="13" fill="#e6ebf3" text-anchor="middle" font-weight="600">ready-made</text>
 <text x="685" y="127" font-size="26" fill="#1b2030" text-anchor="middle" font-weight="700">→</text>
 <rect x="710" y="92" width="290" height="54" rx="12" fill="#2b6cb0"/>
 <text x="855" y="116" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">Regulator</text>
@@ -157,142 +157,123 @@
 <text x="1136" y="589" font-size="14" fill="#5f6878" text-anchor="start" font-weight="400">outer lug next to it that only</text>
 <text x="1136" y="608" font-size="14" fill="#5f6878" text-anchor="start" font-weight="400">connects while pressed –</text>
 <text x="1136" y="627" font-size="14" fill="#5f6878" text-anchor="start" font-weight="400">check with a multimeter.</text>
-<rect x="20" y="755" width="760" height="470" rx="16" fill="#fff" stroke="#d6dbe4" stroke-width="1.5"/>
+<rect x="20" y="755" width="1360" height="470" rx="16" fill="#fff" stroke="#d6dbe4" stroke-width="1.5"/>
 <circle cx="50" cy="787" r="16" fill="#2f6fd6"/>
 <text x="50" y="793" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">2</text>
-<text x="76" y="794" font-size="19" fill="#1b2030" text-anchor="start" font-weight="700">Power switch (Pololu #2808)</text>
-<text x="76" y="817" font-size="14" fill="#5f6878" text-anchor="start" font-weight="400">Ready-made. The pin order can differ – follow the names printed on the board.</text>
-<rect x="230" y="865" width="220" height="175" rx="10" fill="#2f855a" stroke="#1c5638" stroke-width="2"/>
-<rect x="322" y="917" width="36" height="36" rx="4" fill="#d8dde4" stroke="#6b7485"/><circle cx="340" cy="935" r="10" fill="#2a2f3a"/>
-<text x="340" y="969" font-size="11.5" fill="#d8f0e2" text-anchor="middle" font-weight="400">on-board button</text>
-<circle cx="325" cy="887" r="5" fill="#e53e3e"/>
-<text x="335" y="891" font-size="11" fill="#d8f0e2" text-anchor="start" font-weight="400">LED</text>
-<circle cx="248" cy="905" r="7" fill="#c9a227" stroke="#7a6212"/>
-<text x="262" y="910" font-size="12" fill="#fff" text-anchor="start" font-weight="700">VIN</text>
-<circle cx="248" cy="960" r="7" fill="#c9a227" stroke="#7a6212"/>
-<text x="262" y="965" font-size="12" fill="#fff" text-anchor="start" font-weight="700">GND</text>
-<circle cx="432" cy="905" r="7" fill="#c9a227" stroke="#7a6212"/>
-<text x="418" y="910" font-size="12" fill="#fff" text-anchor="end" font-weight="700">VOUT</text>
-<circle cx="432" cy="960" r="7" fill="#c9a227" stroke="#7a6212"/>
-<text x="418" y="965" font-size="12" fill="#fff" text-anchor="end" font-weight="700">GND</text>
-<circle cx="260" cy="1030" r="7" fill="#c9a227" stroke="#7a6212"/>
-<text x="260" y="1016" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">A</text>
-<circle cx="300" cy="1030" r="7" fill="#c9a227" stroke="#7a6212"/>
-<text x="300" y="1016" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">B</text>
-<circle cx="340" cy="1030" r="7" fill="#c9a227" stroke="#7a6212"/>
-<text x="340" y="1016" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">ON</text>
-<circle cx="380" cy="1030" r="7" fill="#c9a227" stroke="#7a6212"/>
-<text x="380" y="1016" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">OFF</text>
-<circle cx="420" cy="1030" r="7" fill="#c9a227" stroke="#7a6212"/>
-<text x="420" y="1016" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">CTRL</text>
-<polyline points="248,905 170,905" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="248,905 170,905" fill="none" stroke="#d62828" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="53.400000000000006" y="890" width="116.6" height="30" rx="15" fill="#d62828"/>
-<text x="111.7" y="910.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">battery + ←</text>
-<polyline points="248,960 170,960" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="248,960 170,960" fill="none" stroke="#1f1f1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="53.400000000000006" y="945" width="116.6" height="30" rx="15" fill="#1f1f1f"/>
-<text x="111.7" y="965.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">battery − ←</text>
-<polyline points="432,905 530,905" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="432,905 530,905" fill="none" stroke="#8b0a0a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="530" y="890" width="151.0" height="30" rx="15" fill="#8b0a0a"/>
-<text x="605.5" y="910.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">→ regulator VIN</text>
-<line x1="492" y1="905" x2="492" y2="1060" stroke="#8d95a3" stroke-width="3"/>
-<rect x="484" y="925" width="16" height="44" rx="7" fill="#e8d5b0" stroke="#8a6d3b" stroke-width="1.2"/>
-<text x="506" y="952" font-size="13" fill="#1b2030" text-anchor="start" font-weight="700">R2 100k</text>
-<rect x="484" y="1005" width="16" height="44" rx="7" fill="#e8d5b0" stroke="#8a6d3b" stroke-width="1.2"/>
-<polyline points="492,990 660,990" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="492,990 660,990" fill="none" stroke="#6f7783" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="660" y="975" width="73.6" height="30" rx="15" fill="#6f7783"/>
-<text x="696.8" y="995.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">→ IO34</text>
-<line x1="590" y1="990" x2="590" y2="1060" stroke="#8d95a3" stroke-width="3"/>
-<rect x="581" y="1015.0" width="18" height="20" rx="5" fill="#e6b422" stroke="#8a6d3b"/>
-<text x="606" y="1030.0" font-size="13" fill="#1b2030" text-anchor="start" font-weight="700">C1 100n</text>
-<circle cx="492" cy="905" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
-<circle cx="492" cy="990" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
-<circle cx="590" cy="990" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
-<polyline points="432,960 470,960 470,1087" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="432,960 470,960 470,1087" fill="none" stroke="#1f1f1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="470,1060 660,1060" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="470,1060 660,1060" fill="none" stroke="#1f1f1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="660" y="1045" width="65.0" height="30" rx="15" fill="#1f1f1f"/>
-<text x="692.5" y="1065.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">→ GND</text>
-<circle cx="492" cy="1060" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
-<circle cx="590" cy="1060" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
-<circle cx="470" cy="1060" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
-<text x="506" y="1032" font-size="13" fill="#1b2030" text-anchor="start" font-weight="700">R3 22k</text>
-<polyline points="260,1030 260,1130 210,1130" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="260,1030 260,1130 210,1130" fill="none" stroke="#7a4fd0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="50.400000000000006" y="1115" width="159.6" height="30" rx="15" fill="#7a4fd0"/>
-<text x="130.2" y="1135.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">A ← footswitches</text>
-<polyline points="380,1030 380,1130 660,1130" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="380,1030 380,1130 660,1130" fill="none" stroke="#d9468f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="660" y="1115" width="73.6" height="30" rx="15" fill="#d9468f"/>
-<text x="696.8" y="1135.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">→ IO27</text>
-<line x1="380" y1="1087" x2="470" y2="1087" stroke="#8d95a3" stroke-width="3"/>
-<rect x="404" y="1079" width="44" height="16" rx="7" fill="#e8d5b0" stroke="#8a6d3b" stroke-width="1.2"/>
-<text x="426" y="1112" font-size="13" fill="#1b2030" text-anchor="middle" font-weight="700">R1 100k</text>
-<circle cx="380" cy="1087" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
-<circle cx="470" cy="1087" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
-<circle cx="248" cy="905" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
-<circle cx="248" cy="960" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
-<circle cx="432" cy="905" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
-<circle cx="432" cy="960" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
-<circle cx="260" cy="1030" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
-<circle cx="380" cy="1030" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
-<text x="50" y="1185" font-size="13" fill="#1b2030" text-anchor="start" font-weight="700">R1 goes from OFF to GND. B, ON and CTRL stay unconnected.</text>
-<text x="50" y="1205" font-size="12.5" fill="#5f6878" text-anchor="start" font-weight="400">R2, R3 and C1 are soldered in the air right at the pins – cover them with heat-shrink.</text>
-<rect x="800" y="755" width="580" height="470" rx="16" fill="#fff" stroke="#d6dbe4" stroke-width="1.5"/>
-<circle cx="830" cy="787" r="16" fill="#2f6fd6"/>
-<text x="830" y="793" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">3</text>
-<text x="856" y="794" font-size="19" fill="#1b2030" text-anchor="start" font-weight="700">Battery and regulator</text>
-<rect x="840" y="855" width="200" height="104" rx="10" fill="#3a3f4b" stroke="#222"/><rect x="970" y="855" width="70" height="104" fill="#e0a000"/>
-<text x="902" y="917" font-size="28" fill="#fff" text-anchor="middle" font-weight="700">9 V</text>
-<rect x="1042" y="875" width="22" height="24" rx="3" fill="#bbb" stroke="#666"/><rect x="1042" y="915" width="22" height="24" rx="3" fill="#bbb" stroke="#666"/>
-<polyline points="1064,887 1140,887" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1064,887 1140,887" fill="none" stroke="#d62828" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1140" y="872" width="194.0" height="30" rx="15" fill="#d62828"/>
-<text x="1237.0" y="892.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">→ VIN (power switch)</text>
-<polyline points="1064,927 1140,927" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="1064,927 1140,927" fill="none" stroke="#1f1f1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1140" y="912" width="194.0" height="30" rx="15" fill="#1f1f1f"/>
-<text x="1237.0" y="932.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">→ GND (power switch)</text>
-<text x="840" y="985" font-size="13.5" fill="#1b2030" text-anchor="start" font-weight="700">red wire = +, black wire = −</text>
-<text x="840" y="1005" font-size="13" fill="#5f6878" text-anchor="start" font-weight="400">Li-ion instead: the charger’s OUT+ → VIN, OUT− → GND</text>
-<rect x="840" y="1085" width="170" height="84" rx="6" fill="#2b6cb0" stroke="#1a4480"/>
-<text x="925" y="1137" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Pololu S7V8F3</text>
-<text x="925" y="1155" font-size="12" fill="#cfe0f5" text-anchor="middle" font-weight="400">3.3 V regulator</text>
-<circle cx="862" cy="1093" r="6" fill="#c9a227" stroke="#7a6212"/>
-<text x="862" y="1115" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700">SHDN</text>
-<circle cx="904" cy="1093" r="6" fill="#c9a227" stroke="#7a6212"/>
-<text x="904" y="1115" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700">VIN</text>
-<polyline points="904,1093 904,1025 1080,1025" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="904,1093 904,1025 1080,1025" fill="none" stroke="#8b0a0a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1080" y="1010" width="202.6" height="30" rx="15" fill="#8b0a0a"/>
-<text x="1181.3" y="1030.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">← VOUT (power switch)</text>
-<circle cx="946" cy="1093" r="6" fill="#c9a227" stroke="#7a6212"/>
-<text x="946" y="1115" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700">GND</text>
-<polyline points="946,1093 946,1059 1080,1059" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="946,1093 946,1059 1080,1059" fill="none" stroke="#1f1f1f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1080" y="1044" width="65.0" height="30" rx="15" fill="#1f1f1f"/>
-<text x="1112.5" y="1064.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">→ GND</text>
-<circle cx="988" cy="1093" r="6" fill="#c9a227" stroke="#7a6212"/>
-<text x="988" y="1115" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700">VOUT</text>
-<polyline points="988,1093 988,1093 1080,1093" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
-<polyline points="988,1093 988,1093 1080,1093" fill="none" stroke="#ef8a00" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="1080" y="1078" width="176.79999999999998" height="30" rx="15" fill="#ef8a00"/>
-<text x="1168.4" y="1098.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">→ 3V3 on the ESP32</text>
-<line x1="946" y1="1077" x2="988" y2="1077" stroke="#8d95a3" stroke-width="3"/>
-<line x1="988" y1="1077" x2="988" y2="1093" stroke="#8d95a3" stroke-width="3"/>
-<rect x="954" y="1068" width="26" height="18" rx="5" fill="#2b4d9a" stroke="#18306a"/>
-<rect x="954" y="1068" width="7" height="18" fill="#cfd6e4"/>
-<circle cx="946" cy="1077" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
-<circle cx="988" cy="1093" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
-<text x="862" y="1193" font-size="13" fill="#1b2030" text-anchor="start" font-weight="700">C2 100 µF across GND and VOUT: stripe (−) on GND</text>
-<text x="862" y="1212" font-size="13" fill="#5f6878" text-anchor="start" font-weight="400">SHDN: leave it unconnected</text>
+<text x="76" y="794" font-size="19" fill="#1b2030" text-anchor="start" font-weight="700">Battery, power switch and regulator</text>
+<text x="76" y="817" font-size="14" fill="#5f6878" text-anchor="start" font-weight="400">All ready-made. The pin order can differ – follow the names printed on the boards.</text>
+<rect x="60" y="873" width="200" height="104" rx="10" fill="#3a3f4b" stroke="#222"/><rect x="190" y="873" width="70" height="104" fill="#e0a000"/>
+<text x="122" y="935" font-size="28" fill="#fff" text-anchor="middle" font-weight="700">9 V</text>
+<rect x="262" y="893" width="22" height="24" rx="3" fill="#bbb" stroke="#666"/><rect x="262" y="933" width="22" height="24" rx="3" fill="#bbb" stroke="#666"/>
+<text x="60" y="1003" font-size="13.5" fill="#1b2030" text-anchor="start" font-weight="700">red wire = +, black wire = −</text>
+<text x="60" y="1023" font-size="13" fill="#5f6878" text-anchor="start" font-weight="400">Li-ion instead: the charger’s</text>
+<text x="60" y="1041" font-size="13" fill="#5f6878" text-anchor="start" font-weight="400">OUT+ → VIN, OUT− → GND</text>
+<rect x="380" y="865" width="220" height="175" rx="10" fill="#2f855a" stroke="#1c5638" stroke-width="2"/>
+<rect x="472" y="917" width="36" height="36" rx="4" fill="#d8dde4" stroke="#6b7485"/><circle cx="490" cy="935" r="10" fill="#2a2f3a"/>
+<text x="490" y="969" font-size="11.5" fill="#d8f0e2" text-anchor="middle" font-weight="400">on-board button</text>
+<text x="490" y="995" font-size="13" fill="#fff" text-anchor="middle" font-weight="700">Power switch</text>
+<circle cx="475" cy="887" r="5" fill="#e53e3e"/>
+<text x="485" y="891" font-size="11" fill="#d8f0e2" text-anchor="start" font-weight="400">LED</text>
+<circle cx="398" cy="905" r="7" fill="#c9a227" stroke="#7a6212"/>
+<text x="412" y="910" font-size="12" fill="#fff" text-anchor="start" font-weight="700">VIN</text>
+<circle cx="398" cy="960" r="7" fill="#c9a227" stroke="#7a6212"/>
+<text x="412" y="965" font-size="12" fill="#fff" text-anchor="start" font-weight="700">GND</text>
+<circle cx="582" cy="905" r="7" fill="#c9a227" stroke="#7a6212"/>
+<text x="568" y="910" font-size="12" fill="#fff" text-anchor="end" font-weight="700">VOUT</text>
+<circle cx="582" cy="960" r="7" fill="#c9a227" stroke="#7a6212"/>
+<text x="568" y="965" font-size="12" fill="#fff" text-anchor="end" font-weight="700">GND</text>
+<circle cx="410" cy="1030" r="7" fill="#c9a227" stroke="#7a6212"/>
+<text x="410" y="1016" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">A</text>
+<circle cx="450" cy="1030" r="7" fill="#c9a227" stroke="#7a6212"/>
+<text x="450" y="1016" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">B</text>
+<circle cx="490" cy="1030" r="7" fill="#c9a227" stroke="#7a6212"/>
+<text x="490" y="1016" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">ON</text>
+<circle cx="530" cy="1030" r="7" fill="#c9a227" stroke="#7a6212"/>
+<text x="530" y="1016" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">OFF</text>
+<circle cx="570" cy="1030" r="7" fill="#c9a227" stroke="#7a6212"/>
+<text x="570" y="1016" font-size="12" fill="#fff" text-anchor="middle" font-weight="700">CTRL</text>
+<polyline points="284,905 330,905 330,905 398,905" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="284,905 330,905 330,905 398,905" fill="none" stroke="#d62828" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="284,945 350,945 350,960 398,960" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="284,945 350,945 350,960 398,960" fill="none" stroke="#1f1f1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="960" y="965" width="170" height="84" rx="6" fill="#2b6cb0" stroke="#1a4480"/>
+<text x="1045" y="1017" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">Pololu S7V8F3</text>
+<text x="1045" y="1035" font-size="12" fill="#cfe0f5" text-anchor="middle" font-weight="400">3.3 V regulator</text>
+<circle cx="982" cy="973" r="6" fill="#c9a227" stroke="#7a6212"/>
+<text x="982" y="995" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700">SHDN</text>
+<circle cx="1024" cy="973" r="6" fill="#c9a227" stroke="#7a6212"/>
+<text x="1024" y="995" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700">VIN</text>
+<circle cx="1066" cy="973" r="6" fill="#c9a227" stroke="#7a6212"/>
+<text x="1066" y="995" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700">GND</text>
+<circle cx="1108" cy="973" r="6" fill="#c9a227" stroke="#7a6212"/>
+<text x="1108" y="995" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700">VOUT</text>
+<polyline points="582,905 1024,905 1024,973" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="582,905 1024,905 1024,973" fill="none" stroke="#8b0a0a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1066,973 1066,915 1160,915" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1066,973 1066,915 1160,915" fill="none" stroke="#1f1f1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1160" y="900" width="65.0" height="30" rx="15" fill="#1f1f1f"/>
+<text x="1192.5" y="920.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">→ GND</text>
+<polyline points="1108,973 1160,973" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="1108,973 1160,973" fill="none" stroke="#ef8a00" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1160" y="958" width="176.79999999999998" height="30" rx="15" fill="#ef8a00"/>
+<text x="1248.4" y="978.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">→ 3V3 on the ESP32</text>
+<line x1="1066" y1="947" x2="1108" y2="947" stroke="#8d95a3" stroke-width="3"/>
+<line x1="1108" y1="947" x2="1108" y2="973" stroke="#8d95a3" stroke-width="3"/>
+<rect x="1074" y="938" width="26" height="18" rx="5" fill="#2b4d9a" stroke="#18306a"/>
+<rect x="1074" y="938" width="7" height="18" fill="#cfd6e4"/>
+<circle cx="1066" cy="947" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
+<circle cx="1108" cy="973" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
+<text x="960" y="1077" font-size="13" fill="#1b2030" text-anchor="start" font-weight="700">C2 100 µF across GND and VOUT:</text>
+<text x="960" y="1095" font-size="13" fill="#1b2030" text-anchor="start" font-weight="700">stripe (−) on GND</text>
+<text x="960" y="1115" font-size="13" fill="#5f6878" text-anchor="start" font-weight="400">SHDN: leave it unconnected</text>
+<line x1="642" y1="905" x2="642" y2="1060" stroke="#8d95a3" stroke-width="3"/>
+<rect x="634" y="925" width="16" height="44" rx="7" fill="#e8d5b0" stroke="#8a6d3b" stroke-width="1.2"/>
+<text x="656" y="952" font-size="13" fill="#1b2030" text-anchor="start" font-weight="700">R2 100k</text>
+<rect x="634" y="1005" width="16" height="44" rx="7" fill="#e8d5b0" stroke="#8a6d3b" stroke-width="1.2"/>
+<text x="656" y="1032" font-size="13" fill="#1b2030" text-anchor="start" font-weight="700">R3 22k</text>
+<polyline points="642,990 810,990" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="642,990 810,990" fill="none" stroke="#6f7783" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="810" y="975" width="73.6" height="30" rx="15" fill="#6f7783"/>
+<text x="846.8" y="995.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">→ IO34</text>
+<line x1="740" y1="990" x2="740" y2="1060" stroke="#8d95a3" stroke-width="3"/>
+<rect x="731" y="1015.0" width="18" height="20" rx="5" fill="#e6b422" stroke="#8a6d3b"/>
+<text x="756" y="1030.0" font-size="13" fill="#1b2030" text-anchor="start" font-weight="700">C1 100n</text>
+<circle cx="642" cy="905" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
+<circle cx="642" cy="990" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
+<circle cx="740" cy="990" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
+<polyline points="582,960 620,960 620,1087" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="582,960 620,960 620,1087" fill="none" stroke="#1f1f1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="620,1060 810,1060" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="620,1060 810,1060" fill="none" stroke="#1f1f1f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="810" y="1045" width="65.0" height="30" rx="15" fill="#1f1f1f"/>
+<text x="842.5" y="1065.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">→ GND</text>
+<circle cx="642" cy="1060" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
+<circle cx="740" cy="1060" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
+<circle cx="620" cy="1060" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
+<polyline points="410,1030 410,1130 360,1130" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="410,1030 410,1130 360,1130" fill="none" stroke="#7a4fd0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="200.4" y="1115" width="159.6" height="30" rx="15" fill="#7a4fd0"/>
+<text x="280.2" y="1135.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">A ← footswitches</text>
+<polyline points="530,1030 530,1130 810,1130" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="530,1030 530,1130 810,1130" fill="none" stroke="#d9468f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="810" y="1115" width="73.6" height="30" rx="15" fill="#d9468f"/>
+<text x="846.8" y="1135.5" font-size="14.5" fill="#fff" text-anchor="middle" font-weight="700">→ IO27</text>
+<line x1="530" y1="1087" x2="620" y2="1087" stroke="#8d95a3" stroke-width="3"/>
+<rect x="554" y="1079" width="44" height="16" rx="7" fill="#e8d5b0" stroke="#8a6d3b" stroke-width="1.2"/>
+<text x="576" y="1112" font-size="13" fill="#1b2030" text-anchor="middle" font-weight="700">R1 100k</text>
+<circle cx="530" cy="1087" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
+<circle cx="620" cy="1087" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
+<circle cx="398" cy="905" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
+<circle cx="398" cy="960" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
+<circle cx="582" cy="905" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
+<circle cx="582" cy="960" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
+<circle cx="410" cy="1030" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
+<circle cx="530" cy="1030" r="6" fill="#c8ccd3" stroke="#6b7485" stroke-width="1.5"/>
+<text x="50" y="1185" font-size="13" fill="#1b2030" text-anchor="start" font-weight="700">R1 goes from OFF to GND. B, ON and CTRL on the power switch stay unconnected.</text>
+<text x="50" y="1205" font-size="12.5" fill="#5f6878" text-anchor="start" font-weight="400">R2, R3 and C1 are soldered in the air right at the power switch’s pins – cover them with heat-shrink.</text>
 <rect x="20" y="1245" width="1360" height="510" rx="16" fill="#fff" stroke="#d6dbe4" stroke-width="1.5"/>
 <circle cx="50" cy="1277" r="16" fill="#2f6fd6"/>
-<text x="50" y="1283" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">4</text>
+<text x="50" y="1283" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">3</text>
 <text x="76" y="1284" font-size="19" fill="#1b2030" text-anchor="start" font-weight="700">ESP32 board</text>
 <text x="76" y="1307" font-size="14" fill="#5f6878" text-anchor="start" font-weight="400">Seen from the component side, module and antenna plug at the top. Wire by the names printed on your board.</text>
 <rect x="540" y="1330" width="300" height="400" rx="10" fill="#1f2a44" stroke="#0f1626" stroke-width="2"/>

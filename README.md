@@ -138,7 +138,7 @@ minutes without a connection. Now go on with the wiring.
 **Prefer pictures?** Here is the same wiring drawn with the real parts. Every wire ends in a label that
 tells you where it goes, so you can simply follow along:
 
-<img src="hardware/wiring-pictorial.svg" alt="Pictorial wiring in four panels: the footswitches, LED and antenna socket inside the box, the power switch, the battery and regulator, and the ESP32 board with a label on every wire" width="900">
+<img src="hardware/wiring-pictorial.svg" alt="Pictorial wiring in three panels: the footswitches, LED and antenna socket inside the box; the battery, power switch and regulator; and the ESP32 board with a label on every wire" width="900">
 
 Stepping on any footswitch pulls the power switch's A pin low and switches the pedal on, and the power switch
 stays on by itself. To switch off, the firmware sends a short pulse from IO27 to the power switch's OFF pin.
